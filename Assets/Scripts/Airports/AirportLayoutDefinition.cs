@@ -15,6 +15,8 @@ namespace PilotSimulator.Airports {
         public string airportName;
         public string sourceRetrievedDate;
         public string sourceTimestamp;
+        [Tooltip("Automatically computed midpoint of imported airport geometry")] public double defaultOriginLongitude;
+        [Tooltip("Automatically computed midpoint of imported airport geometry")] public double defaultOriginLatitude;
 
         [Header("Offline geometry")]
         public List<AirportPath> taxiways = new List<AirportPath>();
@@ -23,6 +25,7 @@ namespace PilotSimulator.Airports {
         public List<AirportPolygon> terminals = new List<AirportPolygon>();
         public List<AirportPolygon> hangars = new List<AirportPolygon>();
         public List<AirportPath> parking = new List<AirportPath>();
+        public List<AirportRunway> runways = new List<AirportRunway>();
         public List<AirportNamedPoint> gates = new List<AirportNamedPoint>();
         public List<AirportNamedPoint> holdingPoints = new List<AirportNamedPoint>();
         public List<AirportNamedPoint> windsocks = new List<AirportNamedPoint>();
@@ -43,6 +46,19 @@ namespace PilotSimulator.Airports {
         public string label;
         public float heightMetres;
         public List<GeoCoordinate> outline = new List<GeoCoordinate>();
+    }
+
+
+    [Serializable]
+    public sealed class AirportRunway {
+        public string designation;
+        public float lengthMetres;
+        public float widthMetres;
+        public string surface;
+        public GeoCoordinate threshold1;
+        public float threshold1HeadingDegrees;
+        public GeoCoordinate threshold2;
+        public float threshold2HeadingDegrees;
     }
 
     [Serializable]
