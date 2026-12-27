@@ -15,15 +15,18 @@
 - [x] Preserved all 82 airport OSM layout datasets.
 - [x] Preserved airport profile, layout and marking profile data.
 - [x] Preserved OSM airport data license/attribution, cockpit and ground-service asset documentation, original main scene reference, and shader-pack documentation.
-- [x] Added Unity-side `AirportLayoutDefinition` ScriptableObject schema.
-- [x] Added `AirportGeometryRenderer` for visual-only taxiway/taxilane/parking paths and apron/terminal/hangar outlines. It does not create colliders or alter flight physics, damage or destruction.
+- [x] Added Unity-side `AirportLayoutDefinition` ScriptableObject schema, including runway dimensions, surfaces, thresholds and headings.
+- [x] Added `AirportGeometryRenderer` for visual-only runway bands, taxiway/taxilane/parking paths and apron/terminal/hangar outlines. It does not create colliders or alter flight physics, damage or destruction.
+- [x] Added `Assets/Editor/AirportLayoutSourceImporter.cs`: an editor-only literal-data parser that reads the preserved 82 OSM layout files plus the runway table and creates Unity ScriptableObject assets. It never executes GDScript.
+- [x] Added automatic geographic bounding-box origin calculation so longitude/latitude are projected around the airport rather than treated as metres.
 - [x] Transferred two small aircraft thumbnail PNG files; destination blob hashes match source hashes.
 
 ## Remaining work
 - [ ] Transfer/import the 273 original Godot shader files or recreate their effects with Unity shaders/Shader Graph.
 - [ ] Transfer large binary assets: GLB aircraft/cockpits, textures, audio and video.
-- [ ] Build and validate a data converter from the preserved Godot airport files into Unity ScriptableObjects.
-- [ ] Create airport ScriptableObject assets and test geometry rendering in an actual Unity scene.
+- [ ] Run the new importer in Unity Editor and verify its report across all 82 airport files; this environment has not run Unity Editor.
+- [ ] Assign generated airport assets to a test scene and visually validate runway/taxiway alignment, scale and origin.
+- [ ] Add detailed runway markings, pavement meshes/materials, terrain elevation, airport building meshes and complete airport scenes.
 - [ ] Recreate remaining scenes and gameplay systems in C# and validate on Android.
 
 ## Transfer limitations and safeguards
