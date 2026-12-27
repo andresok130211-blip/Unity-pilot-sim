@@ -1,35 +1,59 @@
 # Airport data migration
 
 The original Godot project contains offline airport geometry under
-`OriginalGodotReference/godot/airport_osm_layouts/`. The source files are
-preserved as reference data and are not executable Unity assets.
+`OriginalGodotReference/godot/airport_osm_layouts/`. The 82 source files are
+preserved unchanged as reference data. The importer reads their literal data
+only; it never executes GDScript.
 
 ## Unity-side schema and renderer
 
-`AirportLayoutDefinition.cs` defines a ScriptableObject schema for imported
-airport data:
+`AirportLayoutDefinition.cs` is the Unity ScriptableObject schema. It keeps
+geographic coordinates and supports:
 
-- taxiways and taxilanes: geographic paths with optional width;
-- aprons, terminals and hangars: geographic outlines;
-- parking: geographic paths;
-- gates, holding points and windsocks: named geographic points;
-- source retrieval metadata for traceability.
+- taxiways and taxilanes, including source widths and surface labels;
+- apron, terminal and hangar outlines;
+- parking paths;
+- named gates, holding points and windsocks;
+- runway designations, dimensions, surfaces, both thresholds and headings;
+- source timestamps and a calculated default projection origin.
 
-`AirportGeometryRenderer.cs` draws path and polygon-outline linework from an
-assigned `AirportLayoutDefinition`. It projects longitude/latitude to local
-metres around a configurable airport origin. It is visual-only: it does not
-create colliders or change aircraft dynamics, physics, contact rules, damage,
-or destruction.
+`AirportGeometryRenderer.cs` draws visual-only runway bands, paths and
+polygon outlines. Longitude/latitude are projected to local metres around the
+generated airport origin. This renderer does not create colliders and does not
+change aircraft movement, flight physics, contact rules, damage or destruction.
 
-## Import status
+## Importing the offline datasets
 
-The schema and renderer are implemented, but a validated parser/converter and
-generated airport ScriptableObject assets have not yet been added. Do not claim
-airport geometry is already visible in a playable Unity scene. The original
-layout files use longitude/latitude pairs in that order. Keep coordinates
-geographic during import; project them to local metres around the airport
-reference point when generating a Unity scene. Do not treat degrees as Unity
-metres.
+The editor utility is in `Assets/Editor/AirportLayoutSourceImporter.cs`.
 
-Preserve original OSM attribution and the license terms in
-`OriginalGodotReference/godot/OSM_AIRPORT_DATA_LICENSE.md`.
+1. Open the Unity project with the preserved `OriginalGodotReference` folder
+   still located at the repository root.
+2. In the Unity Editor, choose
+   **Tools → Pilot Simulator → Import Offline Airport Layouts**.
+3. Generated ScriptableObject assets are written to
+   `Assets/Resources/Airports/Generated/`. The Console reports totals and any
+   airport files that could not be imported.
+4. Assign a generated asset to an `AirportGeometryRenderer` in a test scene
+   and inspect the result before integrating it into a playable airport.
+
+The source parser accepts only literal dictionaries, arrays, strings, numbers,
+booleans and null values. It does not interpret or execute GDScript.
+
+## Data and visual limitations
+
+The OSM layout files store coordinate pairs as
+`[longitude, latitude]`; the OurAirports runway table stores threshold fields
+in its documented `latitude, longitude, heading` order. The importer converts
+both to the Unity `GeoCoordinate(longitude, latitude)` representation.
+
+Runways are currently drawn as broad visual bands from threshold to threshold.
+Detailed runway markings, pavement meshes/materials, terrain elevation,
+navigation lights, building meshes, and complete airport scenes are separate
+follow-up work. Importing the data does not by itself make a playable airport.
+
+Preserve OpenStreetMap attribution and license terms from
+`OriginalGodotReference/godot/OSM_AIRPORT_DATA_LICENSE.md`. Runway records are
+retained as visual source data from the OurAirports public-domain export.
+
+No colliders, aircraft physics, damage or destruction logic are touched by this
+airport data migration.
