@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using PilotSimulator.Airports;
 
 namespace PilotSimulator.Airports.Editor {
     /// <summary>
@@ -41,6 +42,7 @@ namespace PilotSimulator.Airports.Editor {
             }
 
             Directory.CreateDirectory(Path.Combine(projectRoot, OutputFolder));
+            AssetDatabase.Refresh();
             string[] files = Directory.GetFiles(sourceRoot, "*.gd", SearchOption.TopDirectoryOnly);
             Array.Sort(files, StringComparer.OrdinalIgnoreCase);
 
