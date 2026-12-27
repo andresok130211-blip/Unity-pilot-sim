@@ -1,14 +1,21 @@
 # Imported aircraft GLB models
 
-Aircraft source models are stored under this folder so Unity can import them through the Unity glTFast package (com.unity.cloud.gltfast).
+Aircraft source models are stored under this folder for Unity import through the Unity glTFast package (com.unity.cloud.gltfast, version 6.21.0).
 
-## First imported model
+## Models transferred and hash-verified
 
-- B737_nologo.glb — copied from the original Godot repository.
-- Source Git blob SHA: c2c8f8292766a0b682918d4841c6dc4de4b18f1f.
-- Destination Git blob SHA: c2c8f8292766a0b682918d4841c6dc4de4b18f1f.
-- The matching Git object hashes verify that the GLB content was transferred byte-for-byte.
+The following original model files have been copied without changing their binary contents:
 
-Unity glTFast supports importing glTF/GLB files from the Assets folder into native Unity assets. The model has been stored in the project, but Unity Editor has not yet been run here, so prefab generation, material conversion and in-scene appearance still require validation.
+- B737_nologo.glb
+- B787_nologo.glb
+- A320_nologo.glb
+- A350_nologo.glb
+- A380_nologo.glb
+- EVTOL_nologo.glb
+- drone_nologo.glb
+
+For every file above, the source and destination Git blob SHA values were compared and matched exactly. This verifies a byte-for-byte transfer.
+
+Unity glTFast supports importing glTF/GLB files from the Assets folder into native Unity assets. The GLB files are now in the project, but Unity Editor has not yet been run here, so prefab generation, material conversion, model scale/orientation and in-scene appearance still require validation.
 
 Keep original model files unmodified until their import and visual quality have been checked. Do not overwrite or replace the source Godot assets.
