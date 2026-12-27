@@ -1,24 +1,18 @@
 using UnityEngine;
-
-namespace PilotSimulator.Core
-{
-    /// <summary>
-    /// Initial Unity-side entry point for the Pilot Simulator migration.
-    /// This deliberately does not recreate or modify the original Godot systems.
-    /// </summary>
-    public sealed class SimulatorBootstrap : MonoBehaviour
-    {
-        [SerializeField] private bool showStartupStatus = true;
-
-        private void Awake()
-        {
-            Application.targetFrameRate = 60;
-            QualitySettings.vSyncCount = 0;
-
-            if (showStartupStatus)
-            {
-                Debug.Log("Pilot Simulator Unity workspace initialized. Flight systems are not migrated yet.");
-            }
-        }
-    }
+using UnityEngine.SceneManagement;
+namespace PilotSimulator.Core {
+ public sealed class SimulatorBootstrap : MonoBehaviour {
+  private static SimulatorBootstrap instance;
+  [SerializeField, Range(30,120)] private int targetFrameRate=60;
+  public static SimulatorBootstrap Instance => instance;
+  private void Awake() {
+   if(instance!=null && instance!=this){Destroy(gameObject);return;}
+   instance=this; DontDestroyOnLoad(gameObject);
+   Application.targetFrameRate=targetFrameRate; QualitySettings.vSyncCount=0;
+   SceneManager.sceneLoaded+=OnSceneLoaded;
+   Debug.Log("Pilot Simulator Unity runtime initialized.");
+  }
+  private void OnDestroy(){if(instance!=this)return;SceneManager.sceneLoaded-=OnSceneLoaded;instance=null;}
+  private void OnSceneLoaded(Scene scene,LoadSceneMode mode){Debug.Log("Loaded scene: "+scene.name);}
+ }
 }
