@@ -20,10 +20,12 @@
 - [x] Added `Assets/Editor/AirportLayoutSourceImporter.cs`: an editor-only literal-data parser that reads the preserved 82 OSM layout files plus the runway table and creates Unity ScriptableObject assets. It never executes GDScript.
 - [x] Added automatic geographic bounding-box origin calculation so longitude/latitude are projected around the airport rather than treated as metres.
 - [x] Transferred two small aircraft thumbnail PNG files; destination blob hashes match source hashes.
+- [x] Transferred and hash-verified seven original GLB models in `Assets/Models/Aircraft/`: B737, B787, A320, A350, A380, EVTOL and drone.
+- [x] Added Unity glTFast 6.21.0 to `Packages/manifest.json` so Unity can import GLB/glTF assets.
 
 ## Remaining work
 - [ ] Transfer/import the 273 original Godot shader files or recreate their effects with Unity shaders/Shader Graph.
-- [ ] Transfer large binary assets: GLB aircraft/cockpits, textures, audio and video.
+- [ ] Transfer the remaining 33 of 40 inventoried GLB models, including large cockpit assets, plus the remaining textures, audio and video.
 - [ ] Run the new importer in Unity Editor and verify its report across all 82 airport files; this environment has not run Unity Editor.
 - [ ] Assign generated airport assets to a test scene and visually validate runway/taxiway alignment, scale and origin.
 - [ ] Add detailed runway markings, pavement meshes/materials, terrain elevation, airport building meshes and complete airport scenes.
