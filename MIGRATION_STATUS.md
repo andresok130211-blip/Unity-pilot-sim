@@ -24,9 +24,10 @@
 - [x] Added Unity glTFast 6.21.0 to `Packages/manifest.json` so Unity can import GLB/glTF assets.
 
 ## Remaining work
-- [ ] Transfer/import the 273 original Godot shader files or recreate their effects with Unity shaders/Shader Graph.
-- [ ] Transfer the remaining 33 of 40 inventoried GLB models, including large cockpit assets, plus the remaining textures, audio and video.
-- [ ] Run the new importer in Unity Editor and verify its report across all 82 airport files; this environment has not run Unity Editor.
+- [x] Preserved all 273 original Godot shader and shader-include source files in the reference archive; every source/destination Git blob SHA was compared and all 273 match exactly. These remain Godot-language references, not Unity-native shaders.
+- [ ] Transfer the remaining 33 of 40 inventoried GLB models, including large cockpit assets, plus the remaining textures, audio and video. A 3.3 MB CRJ200 transfer attempt was interrupted by an HTTP/2 connection error and the file was confirmed absent from the destination; smaller GLBs transferred successfully.
+- [ ] Recreate selected Godot shader effects as Unity ShaderLab shaders or Shader Graph assets; archived Godot shaders do not compile directly in Unity.
+- [ ] Run the new airport importer in Unity Editor and verify its report across all 82 airport files; this environment has not run Unity Editor.
 - [ ] Assign generated airport assets to a test scene and visually validate runway/taxiway alignment, scale and origin.
 - [ ] Add detailed runway markings, pavement meshes/materials, terrain elevation, airport building meshes and complete airport scenes.
 - [ ] Recreate remaining scenes and gameplay systems in C# and validate on Android.
