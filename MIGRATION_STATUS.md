@@ -6,26 +6,25 @@
 - Inspected commit: `dcebd95f3a62aca86c7bbaea6c3d8757297cd350`
 - Complete tree listing: 1,084 entries (1,001 files and 83 directories).
 - Approximate tracked content: 309,766,095 bytes.
-- Inventory by extension includes 115 GDScript files, 272 Godot shaders, 40 GLB models, 82 PNGs, 103 JPGs, 13 WAV files, plus web/app code and data.
+- Inventory includes 115 GDScript files, 272 Godot shaders, 40 GLB models, 82 PNGs, 103 JPGs, 13 WAV files, plus other data and web/app code.
 
-## Completed in this destination
-- [x] Initialized the separate Unity repository.
-- [x] Added Unity package manifest and runtime bootstrap.
-- [x] Added aircraft metadata ScriptableObject model.
-- [x] Added high-level flight session/phase state model.
-- [x] Copied five original Godot files into `OriginalGodotReference/`: `project.godot`, `main.gd`, `buildings.gd`, `cockpit.gd`, `world.gd`.
-- [x] Copied `godot/airport_profiles.gd` as a reference source file.
-- [x] Copied 44 of 82 original airport layout GDScript files into `OriginalGodotReference/godot/airport_osm_layouts/`.
-- [x] Transferred two small original aircraft thumbnail PNG files through base64 Git blobs; their destination blob hashes match the source hashes.
-- [x] Verified the destination Git tree after the latest transfer.
+## Completed in the Unity destination
+- [x] Created a separate Unity repository and added package manifest/runtime bootstrap.
+- [x] Added aircraft metadata and flight-session scaffolding.
+- [x] Preserved all 115 original GDScript files as reference source (including the five original project/core files).
+- [x] Preserved all 82 of 82 airport OSM layout datasets.
+- [x] Preserved airport profile, layout and marking profile data.
+- [x] Preserved OSM airport data license/attribution, cockpit and ground-service asset documentation, original main scene reference, and shader-pack documentation.
+- [x] Added Unity-side `AirportLayoutDefinition` ScriptableObject data schema and migration notes. This is a schema only; no converted airport assets or runtime geometry renderer yet.
+- [x] Transferred two small aircraft thumbnail PNG files; destination blob hashes match source hashes.
 
-## Still incomplete
-- [ ] Transfer remaining original source files, airport layouts, data and binary assets.
-- [ ] Verify all copied file hashes and counts against the source inventory.
-- [ ] Import compatible assets into Unity and reimplement scenes/systems in C#.
-- [ ] Validate Android performance and packaging.
+## Remaining work
+- [ ] Transfer/import the 273 original Godot shader files or recreate their effects with Unity shaders/Shader Graph.
+- [ ] Transfer large binary assets: GLB aircraft/cockpits, textures, audio and video.
+- [ ] Build and validate a data converter from the preserved Godot airport files into Unity ScriptableObjects.
+- [ ] Recreate scenes and gameplay systems in C# and validate on Android.
 
 ## Transfer limitations and safeguards
-The GitHub integration supports UTF-8 files and base64 Git blobs. Small binary files can be transferred without changing their bytes; the size limits for large GLB models, textures and archives have not yet been validated. This is **not** a complete repository copy yet.
-The source repository remains untouched. Signing keystores, credentials, and other secrets must not be copied. Original Godot scripts in `OriginalGodotReference/` are reference-only and are not executable Unity code.
+The GitHub integration supports UTF-8 source files and base64 Git blobs. Two small PNGs transferred byte-identically, but large-file transfer limits are not yet validated. This is **not** a complete repository copy and the Unity project is not yet a playable port.
+The source Godot repository remains untouched. Signing keystores, credentials, secrets and export configuration are not copied. The preserved Godot scripts are reference-only and do not execute in Unity.
 No APK build or release is to be started without the user's explicit `заливай` approval.
