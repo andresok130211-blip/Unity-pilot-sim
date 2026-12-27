@@ -15,8 +15,10 @@ namespace PilotSimulator.Airports {
         [SerializeField] private AirportLayoutDefinition layout;
         [SerializeField] private double originLongitude;
         [SerializeField] private double originLatitude;
+        [SerializeField] private bool useLayoutOrigin = true;
         [SerializeField, Min(0.001f)] private float metresToUnityUnits = 1f;
         [SerializeField] private Material lineMaterial;
+        [SerializeField] private Color runwaySurfaceColor = new Color(0.18f, 0.19f, 0.2f, 1f);
         [SerializeField] private Color taxiwayColor = new Color(0.92f, 0.78f, 0.24f, 1f);
         [SerializeField] private Color taxilaneColor = new Color(0.9f, 0.9f, 0.9f, 1f);
         [SerializeField] private Color apronColor = new Color(0.75f, 0.75f, 0.75f, 1f);
@@ -46,12 +48,26 @@ namespace PilotSimulator.Airports {
                 return;
             }
 
+            DrawRunways(layout.runways);
             DrawPaths(layout.taxiways, "Taxiway", taxiwayColor);
             DrawPaths(layout.taxilanes, "Taxilane", taxilaneColor);
             DrawPaths(layout.parking, "Parking", parkingColor);
             DrawPolygons(layout.aprons, "Apron outline", apronColor);
             DrawPolygons(layout.terminals, "Terminal outline", buildingColor);
             DrawPolygons(layout.hangars, "Hangar outline", buildingColor);
+        }
+
+        private void DrawRunways(List<AirportRunway> runways) {
+            if (runways == null) return;
+            for (int i = 0; i < runways.Count; i++) {
+                AirportRunway runway = runways[i];
+                if (runway == null || runway.widthMetres <= 0f) continue;
+                List<GeoCoordinate> thresholds = new List<GeoCoordinate>(2) {
+                    runway.threshold1, runway.threshold2
+                };
+                string label = string.IsNullOrEmpty(runway.designation) ? i.ToString() : runway.designation;
+                CreateLine("Runway " + label, thresholds, false, runway.widthMetres, runwaySurfaceColor);
+            }
         }
 
         private void DrawPaths(List<AirportPath> paths, string prefix, Color color) {
@@ -98,10 +114,12 @@ namespace PilotSimulator.Airports {
         }
 
         private Vector3 Project(GeoCoordinate coordinate) {
-            double latitudeRadians = originLatitude * DegreesToRadians;
-            double xMetres = (coordinate.longitude - originLongitude) * DegreesToRadians
+            double effectiveOriginLongitude = useLayoutOrigin ? layout.defaultOriginLongitude : originLongitude;
+            double effectiveOriginLatitude = useLayoutOrigin ? layout.defaultOriginLatitude : originLatitude;
+            double latitudeRadians = effectiveOriginLatitude * DegreesToRadians;
+            double xMetres = (coordinate.longitude - effectiveOriginLongitude) * DegreesToRadians
                            * EarthRadiusMetres * System.Math.Cos(latitudeRadians);
-            double zMetres = (coordinate.latitude - originLatitude) * DegreesToRadians
+            double zMetres = (coordinate.latitude - effectiveOriginLatitude) * DegreesToRadians
                            * EarthRadiusMetres;
             return new Vector3((float)(xMetres * metresToUnityUnits), 0f,
                                (float)(zMetres * metresToUnityUnits));
