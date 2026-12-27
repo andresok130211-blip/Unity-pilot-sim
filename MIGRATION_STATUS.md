@@ -6,23 +6,25 @@
 - Inspected commit: `dcebd95f3a62aca86c7bbaea6c3d8757297cd350`
 - Complete tree listing: 1,084 entries (1,001 files and 83 directories).
 - Approximate tracked content: 309,766,095 bytes.
-- Inventory includes 115 GDScript files, 272 Godot shaders, 40 GLB models, 82 PNGs, 103 JPGs, 13 WAV files, plus other data and web/app code.
+- Inventory includes 115 GDScript files, 273 Godot shader files, 40 GLB models, 82 PNGs, 103 JPGs, 13 WAV files, plus other data and web/app code.
 
 ## Completed in the Unity destination
 - [x] Created a separate Unity repository and added package manifest/runtime bootstrap.
 - [x] Added aircraft metadata and flight-session scaffolding.
-- [x] Preserved all 115 original GDScript files as reference source (including the five original project/core files).
-- [x] Preserved all 82 of 82 airport OSM layout datasets.
+- [x] Preserved all 115 original GDScript files as reference source.
+- [x] Preserved all 82 airport OSM layout datasets.
 - [x] Preserved airport profile, layout and marking profile data.
 - [x] Preserved OSM airport data license/attribution, cockpit and ground-service asset documentation, original main scene reference, and shader-pack documentation.
-- [x] Added Unity-side `AirportLayoutDefinition` ScriptableObject data schema and migration notes. This is a schema only; no converted airport assets or runtime geometry renderer yet.
+- [x] Added Unity-side `AirportLayoutDefinition` ScriptableObject schema.
+- [x] Added `AirportGeometryRenderer` for visual-only taxiway/taxilane/parking paths and apron/terminal/hangar outlines. It does not create colliders or alter flight physics, damage or destruction.
 - [x] Transferred two small aircraft thumbnail PNG files; destination blob hashes match source hashes.
 
 ## Remaining work
 - [ ] Transfer/import the 273 original Godot shader files or recreate their effects with Unity shaders/Shader Graph.
 - [ ] Transfer large binary assets: GLB aircraft/cockpits, textures, audio and video.
 - [ ] Build and validate a data converter from the preserved Godot airport files into Unity ScriptableObjects.
-- [ ] Recreate scenes and gameplay systems in C# and validate on Android.
+- [ ] Create airport ScriptableObject assets and test geometry rendering in an actual Unity scene.
+- [ ] Recreate remaining scenes and gameplay systems in C# and validate on Android.
 
 ## Transfer limitations and safeguards
 The GitHub integration supports UTF-8 source files and base64 Git blobs. Two small PNGs transferred byte-identically, but large-file transfer limits are not yet validated. This is **not** a complete repository copy and the Unity project is not yet a playable port.
