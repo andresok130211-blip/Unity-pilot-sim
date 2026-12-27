@@ -1,38 +1,45 @@
 # Migration status
 
 ## Source inventory inspected
-- Repository: `andresok130211-blip/Pilot-simulator-`
-- Branch: `main`
-- Inspected commit: `dcebd95f3a62aca86c7bbaea6c3d8757297cd350`
-- Complete tree listing: 1,084 entries (1,001 files and 83 directories).
-- Approximate tracked content: 309,766,095 bytes.
-- Inventory includes 115 GDScript files, 273 Godot shader files, 40 GLB models, 82 PNGs, 103 JPGs, 13 WAV files, plus other data and web/app code.
+
+- Source repository: `andresok130211-blip/Pilot-simulator-`, branch `main`.
+- Inspected source commit: `dcebd95f3a62aca86c7bbaea6c3d8757297cd350`.
+- Complete source tree: 1,084 entries (1,001 files and 83 directories), approximately 309.8 MB.
+- Inventory: 115 GDScript files, 273 Godot shader files, 40 GLB models, 82 PNGs, 103 JPGs, 13 WAV files, airport data and other content.
 
 ## Completed in the Unity destination
-- [x] Created a separate Unity repository and added package manifest/runtime bootstrap.
-- [x] Added aircraft metadata and flight-session scaffolding.
-- [x] Preserved all 115 original GDScript files as reference source.
-- [x] Preserved all 82 airport OSM layout datasets.
-- [x] Preserved airport profile, layout and marking profile data.
-- [x] Preserved OSM airport data license/attribution, cockpit and ground-service asset documentation, original main scene reference, and shader-pack documentation.
-- [x] Added Unity-side `AirportLayoutDefinition` ScriptableObject schema, including runway dimensions, surfaces, thresholds and headings.
-- [x] Added `AirportGeometryRenderer` for visual-only runway bands, taxiway/taxilane/parking paths and apron/terminal/hangar outlines. It does not create colliders or alter flight physics, damage or destruction.
-- [x] Added `Assets/Editor/AirportLayoutSourceImporter.cs`: an editor-only literal-data parser that reads the preserved 82 OSM layout files plus the runway table and creates Unity ScriptableObject assets. It never executes GDScript.
-- [x] Added automatic geographic bounding-box origin calculation so longitude/latitude are projected around the airport rather than treated as metres.
-- [x] Transferred two small aircraft thumbnail PNG files; destination blob hashes match source hashes.
-- [x] Transferred and hash-verified seven original GLB models in `Assets/Models/Aircraft/`: B737, B787, A320, A350, A380, EVTOL and drone.
-- [x] Added Unity glTFast 6.21.0 to `Packages/manifest.json` so Unity can import GLB/glTF assets.
+
+- [x] Created a separate Unity repository with a package manifest, runtime bootstrap, aircraft metadata and flight-session scaffolding.
+- [x] Preserved all 115 original GDScript source files as reference-only material. Unity does not execute these files.
+- [x] Preserved all 82 airport OSM layout datasets and the airport profile/layout/marking source data.
+- [x] Preserved all 273 original Godot shader and shader-include files. A complete source/destination Git-tree comparison confirmed that all 273 blob hashes match exactly. These remain Godot shader-language references, not Unity-native shaders.
+- [x] Preserved the original OSM airport license/attribution notes, airport scene reference, shader documentation, cockpit/ground-service reference notes and original loading video.
+- [x] Preserved 8 JSON datasets (7 aviation data tables plus the source pilot-radio catalog); all 8 source/destination Git blob hashes match exactly.
+- [x] Added Unity-side airport data structures for taxiways, taxilanes, parking, aprons, terminals, hangars, named points and runway thresholds.
+- [x] Added a visual-only airport geometry renderer for runway bands, taxiway/taxilane/parking paths and airport outline geometry. It creates no colliders and does not modify aircraft physics, contact rules, damage or destruction.
+- [x] Added `Assets/Editor/AirportLayoutSourceImporter.cs`. It reads literal airport data from the preserved source files and creates Unity ScriptableObject assets. It does not execute GDScript.
+- [x] Added automatic geographic-origin calculation for airport coordinate projection.
+- [x] Transferred 23 of the 40 inventoried GLB models into `Assets/Models/`. Source and destination Git blob hashes were checked for every transferred model.
+- [x] Transferred 44 original image assets into `Assets/Art/`, including menu backgrounds, aircraft textures/previews and the complete 20-image A320 cockpit texture set. Source/destination hashes were checked for each transferred image.
+- [x] Transferred all 13 original WAV radio/cockpit voice cues into `Assets/Audio/Original/`; all source/destination hashes match.
+- [x] Preserved `loading.ogv` in the original-source archive and verified its source/destination hash.
+- [x] Added `RadioCueLibrary`, `RadioAudioController` and the Editor command `Tools → Pilot Simulator → Build Radio Cue Library` to assemble the 13 imported WAV files into a Unity ScriptableObject library.
+- [x] Added Unity glTFast 6.21.0 so the Editor can import GLB/glTF assets from the project.
 
 ## Remaining work
-- [x] Preserved all 273 original Godot shader and shader-include source files in the reference archive; every source/destination Git blob SHA was compared and all 273 match exactly. These remain Godot-language references, not Unity-native shaders.
-- [ ] Transfer the remaining 33 of 40 inventoried GLB models, including large cockpit assets, plus the remaining textures, audio and video. A 3.3 MB CRJ200 transfer attempt was interrupted by an HTTP/2 connection error and the file was confirmed absent from the destination; smaller GLBs transferred successfully.
-- [ ] Recreate selected Godot shader effects as Unity ShaderLab shaders or Shader Graph assets; archived Godot shaders do not compile directly in Unity.
-- [ ] Run the new airport importer in Unity Editor and verify its report across all 82 airport files; this environment has not run Unity Editor.
+
+- [ ] Transfer the remaining 17 of 40 GLB models. Some larger uploads have failed at the GitHub connection layer; a failed transfer is not counted as copied.
+- [ ] Transfer the remaining source textures/images and non-WAV audio/video resources.
+- [ ] Recreate selected Godot shader effects as Unity ShaderLab shaders or Shader Graph assets. The archived Godot shader source files do not compile directly in Unity.
+- [ ] Run the airport importer in Unity Editor and verify all 82 layout files; Unity Editor has not been run in this environment.
 - [ ] Assign generated airport assets to a test scene and visually validate runway/taxiway alignment, scale and origin.
-- [ ] Add detailed runway markings, pavement meshes/materials, terrain elevation, airport building meshes and complete airport scenes.
-- [ ] Recreate remaining scenes and gameplay systems in C# and validate on Android.
+- [ ] Add detailed runway markings, pavement meshes/materials, terrain elevation, building meshes, navigation/airport lighting and complete airport scenes.
+- [ ] Continue converting the remaining gameplay, aircraft, cockpit, ATC, ground-service, camera, menu and loading systems into C# and verify them on Android.
 
 ## Transfer limitations and safeguards
-The GitHub integration supports UTF-8 source files and base64 Git blobs. Two small PNGs transferred byte-identically, but large-file transfer limits are not yet validated. This is **not** a complete repository copy and the Unity project is not yet a playable port.
-The source Godot repository remains untouched. Signing keystores, credentials, secrets and export configuration are not copied. The preserved Godot scripts are reference-only and do not execute in Unity.
-No APK build or release is to be started without the user's explicit `заливай` approval.
+
+This is a substantial migration workspace, **not yet a complete playable Unity port**. The 23 GLB models, 44 images, 13 WAV files, 273 Godot shaders and 8 JSON source datasets listed above have been transferred with their binary/text hashes checked. The original loading video is archived as source media; playback compatibility in Unity has not been tested. A 3.3 MB CRJ200 GLB upload was interrupted by an HTTP/2 connection error and confirmed absent from the destination.
+
+The original Godot repository remains untouched. Signing keystores, credentials, secrets and signing/export configuration are not copied. Unity Editor import, C# compilation, scene validation and Android testing have not yet been performed.
+
+Do not start an APK build or release without the user's explicit `заливай` approval.
