@@ -97,3 +97,13 @@ These additions are visual-only and do not add parking guidance logic, colliders
 - [ ] Extend geometry handling only after checking real source polygons; holes and self-intersecting outlines are not supported by this first pass.
 
 The new component is visual-only and creates no colliders. Aircraft physics, runway contact, collisions, damage and destruction were not changed. No Unity build or APK was started.
+
+
+## Terminal and hangar facade detail
+
+- [x] Added optional facade-window geometry to `AirportPolygonMeshRenderer.cs`, generated as a single lightweight mesh per building footprint.
+- [x] Added Inspector controls for window spacing, width, height, vertical spacing, inset, material and color; row/column counts are bounded.
+- [ ] Validate outward-facing window normals, placement on concave/irregular footprints, material transparency and mobile performance in Unity Editor.
+- [ ] Add airport ground elevation only when a trustworthy elevation source is available; current OSM footprint data does not provide a terrain height field.
+
+Facade details are optional visual geometry. No colliders or aircraft/ground physics, damage or destruction logic were changed. No Unity Editor run, build or APK was started.
