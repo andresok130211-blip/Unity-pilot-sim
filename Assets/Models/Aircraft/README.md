@@ -13,8 +13,9 @@ The following original model files have been copied without changing their binar
 - A380_nologo.glb
 - EVTOL_nologo.glb
 - drone_nologo.glb
+- Fighters/su57.glb (Su-57 fighter model)
 
-For every file above, the source and destination Git blob SHA values were compared and matched exactly. This verifies a byte-for-byte transfer.
+For every file above, including the Su-57 fighter model, the source and destination Git blob SHA values were compared and matched exactly. This verifies a byte-for-byte transfer.
 
 Unity glTFast supports importing glTF/GLB files from the Assets folder into native Unity assets. The GLB files are now in the project, but Unity Editor has not yet been run here, so prefab generation, material conversion, model scale/orientation and in-scene appearance still require validation.
 
