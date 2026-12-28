@@ -69,7 +69,8 @@ namespace PilotSimulator.Airports {
             DrawParkingStandPaths(layout.parking);
             DrawPolygons(layout.aprons, "Apron outline", apronColor);
             DrawPolygons(layout.terminals, "Terminal outline", buildingColor);
-            DrawPolygons(layout.hangars, "Hangar outline", buildingColor);\n            if (drawAirportPointMarkers) DrawAirportPointMarkers();
+            DrawPolygons(layout.hangars, "Hangar outline", buildingColor);
+            if (drawAirportPointMarkers) DrawAirportPointMarkers();
         }
 
         private void DrawRunways(List<AirportRunway> runways) {
