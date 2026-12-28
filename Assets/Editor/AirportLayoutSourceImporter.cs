@@ -18,6 +18,78 @@ namespace PilotSimulator.Airports.Editor {
         private const string OutputFolder = "Assets/Resources/Airports/Generated";
         private const string DatabaseAssetPath = "Assets/Resources/Airports/AirportLayoutDatabase.asset";
 
+        [MenuItem("Tools/Pilot Simulator/Validate Offline Airport Sources")]
+        public static void ValidateAll() {
+            string projectRoot = Directory.GetParent(Application.dataPath).FullName;
+            string sourceRoot = Path.Combine(projectRoot, SourceFolder);
+            string runwaySourcePath = Path.Combine(projectRoot, RunwaySource);
+
+            if (!Directory.Exists(sourceRoot)) {
+                Debug.LogError("Airport validation: source folder not found: " + sourceRoot);
+                return;
+            }
+
+            Dictionary<string, object> runwayDatabase = new Dictionary<string, object>();
+            if (File.Exists(runwaySourcePath)) {
+                try {
+                    runwayDatabase = AsDictionary(
+                        LiteralDataParser.ParseConst(File.ReadAllText(runwaySourcePath), "DATA"));
+                } catch (Exception ex) {
+                    Debug.LogError("Airport validation: runway data could not be parsed. " + ex.Message);
+                    return;
+                }
+            }
+
+            string[] files = Directory.GetFiles(sourceRoot, "*.gd", SearchOption.TopDirectoryOnly);
+            Array.Sort(files, StringComparer.OrdinalIgnoreCase);
+            int valid = 0;
+            int failed = 0;
+            int taxiways = 0;
+            int taxilanes = 0;
+            int parking = 0;
+            int aprons = 0;
+            int terminals = 0;
+            int hangars = 0;
+            int runways = 0;
+
+            for (int i = 0; i < files.Length; i++) {
+                string code = Path.GetFileNameWithoutExtension(files[i]).ToUpperInvariant();
+                try {
+                    Dictionary<string, object> data = AsDictionary(
+                        LiteralDataParser.ParseConst(File.ReadAllText(files[i]), "DATA"));
+                    List<AirportPath> airportTaxiways = ReadPaths(data, "taxiways", true);
+                    List<AirportPath> airportTaxilanes = ReadPaths(data, "taxilanes", true);
+                    List<AirportPath> airportParking = ReadPaths(data, "parking", false);
+                    List<AirportPolygon> airportAprons = ReadPolygons(data, "aprons");
+                    List<AirportPolygon> airportTerminals = ReadPolygons(data, "terminals");
+                    List<AirportPolygon> airportHangars = ReadPolygons(data, "hangars");
+
+                    object runwayRows;
+                    if (runwayDatabase.TryGetValue(code, out runwayRows))
+                        runways += ReadRunways(runwayRows).Count;
+
+                    taxiways += airportTaxiways.Count;
+                    taxilanes += airportTaxilanes.Count;
+                    parking += airportParking.Count;
+                    aprons += airportAprons.Count;
+                    terminals += airportTerminals.Count;
+                    hangars += airportHangars.Count;
+                    valid++;
+                } catch (Exception ex) {
+                    failed++;
+                    Debug.LogError("Airport source validation failed for " + code + ": " + ex.Message);
+                }
+            }
+
+            Debug.Log("Airport source validation finished. Files: " + files.Length +
+                      ", valid: " + valid + ", failed: " + failed +
+                      ", taxiway paths: " + taxiways + ", taxilane paths: " + taxilanes +
+                      ", parking paths: " + parking + ", aprons: " + aprons +
+                      ", terminals: " + terminals + ", hangars: " + hangars +
+                      ", runway records: " + runways +
+                      ". No assets were created or modified.");
+        }
+
         [MenuItem(MenuPath)]
         public static void ImportAll() {
             string projectRoot = Directory.GetParent(Application.dataPath).FullName;
