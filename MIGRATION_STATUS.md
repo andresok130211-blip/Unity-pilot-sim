@@ -19,8 +19,8 @@
 - [x] Added a visual-only airport geometry renderer for runway bands, taxiway/taxilane/parking paths and airport outline geometry. It creates no colliders and does not modify aircraft physics, contact rules, damage or destruction.
 - [x] Added `Assets/Editor/AirportLayoutSourceImporter.cs`. It reads literal airport data from the preserved source files and creates Unity ScriptableObject assets. It does not execute GDScript.
 - [x] Added automatic geographic-origin calculation for airport coordinate projection.
-- [x] Transferred 23 of the 40 inventoried GLB models into `Assets/Models/`. Source and destination Git blob hashes were checked for every transferred model.
-- [x] Transferred 44 original image assets into `Assets/Art/`, including menu backgrounds, aircraft textures/previews and the complete 20-image A320 cockpit texture set. Source/destination hashes were checked for each transferred image.
+- [x] Transferred 24 of the 40 inventoried GLB models into `Assets/Models/`. Source and destination Git blob hashes were checked for every transferred model.
+- [x] Transferred 56 original image assets into `Assets/Art/`, including menu backgrounds, aircraft textures/previews and the complete 20-image A320 cockpit texture set plus additional A380/A388, fighter-aircraft, menu and aircraft-preview textures. Source/destination hashes were checked for each transferred image.
 - [x] Transferred all 13 original WAV radio/cockpit voice cues into `Assets/Audio/Original/`; all source/destination hashes match.
 - [x] Preserved `loading.ogv` in the original-source archive and verified its source/destination hash.
 - [x] Added `RadioCueLibrary`, `RadioAudioController` and the Editor command `Tools → Pilot Simulator → Build Radio Cue Library` to assemble the 13 imported WAV files into a Unity ScriptableObject library.
@@ -28,7 +28,7 @@
 
 ## Remaining work
 
-- [ ] Transfer the remaining 17 of 40 GLB models. Some larger uploads have failed at the GitHub connection layer; a failed transfer is not counted as copied.
+- [ ] Transfer the remaining 16 of 40 GLB models. Some larger uploads have failed at the GitHub connection layer; a failed transfer is not counted as copied.
 - [ ] Transfer the remaining source textures/images and non-WAV audio/video resources.
 - [ ] Recreate selected Godot shader effects as Unity ShaderLab shaders or Shader Graph assets. The archived Godot shader source files do not compile directly in Unity.
 - [ ] Run the airport importer in Unity Editor and verify all 82 layout files; Unity Editor has not been run in this environment.
@@ -38,7 +38,7 @@
 
 ## Transfer limitations and safeguards
 
-This is a substantial migration workspace, **not yet a complete playable Unity port**. The 23 GLB models, 44 images, 13 WAV files, 273 Godot shaders and 8 JSON source datasets listed above have been transferred with their binary/text hashes checked. The original loading video is archived as source media; playback compatibility in Unity has not been tested. A 3.3 MB CRJ200 GLB upload was interrupted by an HTTP/2 connection error and confirmed absent from the destination.
+This is a substantial migration workspace, **not yet a complete playable Unity port**. The 24 GLB models, 56 images, 13 WAV files, 273 Godot shaders and 8 JSON source datasets listed above have been transferred with their binary/text hashes checked. The original loading video is archived as source media; playback compatibility in Unity has not been tested. Attempts to transfer a 3.3 MB CRJ200 GLB and a 3.15 MB F-16 GLB were interrupted by HTTP/2 connection errors; neither file was committed to the destination.
 
 The original Godot repository remains untouched. Signing keystores, credentials, secrets and signing/export configuration are not copied. Unity Editor import, C# compilation, scene validation and Android testing have not yet been performed.
 
