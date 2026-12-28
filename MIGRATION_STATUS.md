@@ -10,6 +10,7 @@
 ## Completed in the Unity destination
 
 - [x] Created a separate Unity repository with a package manifest, runtime bootstrap, aircraft metadata and flight-session scaffolding.
+- [x] Added `AircraftCatalog`, a ScriptableObject-based aircraft registry with case-insensitive ID lookup and duplicate-ID validation for hangar/selection UI.
 - [x] Preserved all 115 original GDScript source files as reference-only material. Unity does not execute these files.
 - [x] Preserved all 82 airport OSM layout datasets and the airport profile/layout/marking source data.
 - [x] Preserved all 273 original Godot shader and shader-include files. A complete source/destination Git-tree comparison confirmed that all 273 blob hashes match exactly. These remain Godot shader-language references, not Unity-native shaders.
@@ -30,13 +31,13 @@
 
 ## Remaining work
 
-- [ ] Transfer the remaining 16 of 40 GLB models. Some larger uploads have failed at the GitHub connection layer; a failed transfer is not counted as copied.
+- [ ] Transfer the remaining 16 of 40 GLB models. A further F-16 transfer attempt failed at the GitHub HTTP/2 body-read layer; it was not committed. The existing Su-57 transfer remains verified.
 - [ ] Transfer the remaining 6 source PNG/JPG image files (five unique binary assets; the two A330 preview entries are identical) and non-WAV audio/video resources.
 - [ ] Recreate selected Godot shader effects as Unity ShaderLab shaders or Shader Graph assets. The archived Godot shader source files do not compile directly in Unity.
 - [ ] Run the airport importer in Unity Editor and verify all 82 layout files; Unity Editor has not been run in this environment.
 - [ ] Assign generated airport assets to a test scene and visually validate runway/taxiway alignment, scale and origin.
 - [ ] Add detailed runway markings, pavement meshes/materials, terrain elevation, building meshes, navigation/airport lighting and complete airport scenes.
-- [ ] Continue converting the remaining gameplay, aircraft, cockpit, ATC, ground-service, camera, menu and loading systems into C# and verify them on Android.
+- [ ] Continue converting the remaining gameplay, aircraft, cockpit, ATC, ground-service, camera, menu and loading systems into C# and verify them on Android. `AircraftCatalog` is an initial registry only; no hangar UI or aircraft dynamics have been implemented yet.
 
 ## Transfer limitations and safeguards
 
