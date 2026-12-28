@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace PilotSimulator.Airports {
     /// <summary>
@@ -206,6 +207,7 @@ namespace PilotSimulator.Airports {
             if (vertices.Count == 0) return;
             Mesh mesh = new Mesh();
             mesh.name = prefix + " facade windows " + polygonIndex;
+            if (vertices.Count > 65535) mesh.indexFormat = IndexFormat.UInt32;
             mesh.SetVertices(vertices);
             mesh.SetTriangles(triangles, 0);
             mesh.RecalculateNormals();
