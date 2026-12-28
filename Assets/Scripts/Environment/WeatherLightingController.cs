@@ -43,8 +43,10 @@ namespace PilotSimulator.Environment {
         public float TimeOfDay => timeOfDay;
         public WeatherPreset CurrentWeather { get; private set; }
         private float weatherSunIntensity = 1f;
+        private float baseSunIntensity = 1f;
 
         private void Start() {
+            if (sun != null) baseSunIntensity = sun.intensity;
             ApplyWeather(startingWeather);
             ApplyTimeOfDay(timeOfDay);
         }
@@ -87,7 +89,7 @@ namespace PilotSimulator.Environment {
                 float angle = (hours / 24f) * 360f - 90f;
                 Vector3 axis = sunAxis.sqrMagnitude < 0.001f ? Vector3.right : sunAxis.normalized;
                 sun.transform.rotation = Quaternion.AngleAxis(angle, axis);
-                sun.intensity *= 1f; // Keep the weather preset intensity; tint only by time.
+                sun.intensity = baseSunIntensity * weatherSunIntensity * Mathf.Lerp(0.08f, 1f, daylight);
                 sun.color = Color.Lerp(new Color(0.35f, 0.42f, 0.62f), new Color(1f, 0.88f, 0.72f), daylight);
             }
             if (optionalSkybox != null) {
