@@ -181,7 +181,7 @@ namespace PilotSimulator.Airports {
                 float usedWidth = (columns - 1) * spacing;
                 float startOffset = (edgeLength - usedWidth) * 0.5f;
                 for (int row = 0; row < rows; row++) {
-                    float y = (1f + row * (verticalStep / metresToUnityUnits)) * metresToUnityUnits;
+                    float y = metresToUnityUnits + row * verticalStep;
                     if (y + paneHeight > buildingHeight - 0.25f * metresToUnityUnits) break;
                     for (int column = 0; column < columns; column++) {
                         Vector3 center = a + direction * (startOffset + column * spacing);
@@ -193,10 +193,13 @@ namespace PilotSimulator.Airports {
                         vertices.Add(center + left);
                         vertices.Add(center - left + up);
                         vertices.Add(center + left + up);
-                        triangles.Add(baseIndex); triangles.Add(baseIndex + 2); triangles.Add(baseIndex + 1);
-                        triangles.Add(baseIndex + 1); triangles.Add(baseIndex + 2); triangles.Add(baseIndex + 3);
-                        triangles.Add(baseIndex + 1); triangles.Add(baseIndex + 2); triangles.Add(baseIndex);
-                        triangles.Add(baseIndex + 3); triangles.Add(baseIndex + 2); triangles.Add(baseIndex + 1);
+                        if (positiveWinding) {
+                            triangles.Add(baseIndex); triangles.Add(baseIndex + 2); triangles.Add(baseIndex + 1);
+                            triangles.Add(baseIndex + 1); triangles.Add(baseIndex + 2); triangles.Add(baseIndex + 3);
+                        } else {
+                            triangles.Add(baseIndex); triangles.Add(baseIndex + 1); triangles.Add(baseIndex + 2);
+                            triangles.Add(baseIndex + 1); triangles.Add(baseIndex + 3); triangles.Add(baseIndex + 2);
+                        }
                     }
                 }
             }
