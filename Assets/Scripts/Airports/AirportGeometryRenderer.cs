@@ -134,6 +134,11 @@ namespace PilotSimulator.Airports {
         }
 
         private void CreateLocalMarking(string objectName, Vector3 start, Vector3 end, float width) {
+            CreateColoredLocalMarking(objectName, start, end, width, runwayMarkingColor);
+        }
+
+        private void CreateColoredLocalMarking(string objectName, Vector3 start, Vector3 end,
+                                                float width, Color color) {
             GameObject child = new GameObject(objectName);
             child.transform.SetParent(transform, false);
             generated.Add(child);
@@ -144,8 +149,8 @@ namespace PilotSimulator.Airports {
             line.SetPosition(1, end);
             line.startWidth = Mathf.Max(0.05f, width);
             line.endWidth = line.startWidth;
-            line.startColor = runwayMarkingColor;
-            line.endColor = runwayMarkingColor;
+            line.startColor = color;
+            line.endColor = color;
             line.sharedMaterial = GetLineMaterial();
             line.numCapVertices = 1;
         }
@@ -192,18 +197,18 @@ namespace PilotSimulator.Airports {
                 string label = string.IsNullOrEmpty(point.label) ? i.ToString() : point.label;
                 if (vertical) {
                     Vector3 top = center + Vector3.up * (5f * metresToUnityUnits);
-                    CreateLocalMarking(prefix + " pole " + label, center, top,
-                        Mathf.Max(0.12f, 0.18f * metresToUnityUnits));
+                    CreateColoredLocalMarking(prefix + " pole " + label, center, top,
+                        Mathf.Max(0.12f, 0.18f * metresToUnityUnits), color);
                     Vector3 sockEnd = top + Vector3.forward * (2.5f * metresToUnityUnits);
-                    CreateLocalMarking(prefix + " sleeve " + label, top, sockEnd,
-                        Mathf.Max(0.2f, 0.45f * metresToUnityUnits));
+                    CreateColoredLocalMarking(prefix + " sleeve " + label, top, sockEnd,
+                        Mathf.Max(0.2f, 0.45f * metresToUnityUnits), color);
                 } else {
                     CreateCircleMarker(prefix + " marker " + label, center, radius,
                         color, Mathf.Max(0.12f, 0.2f * metresToUnityUnits));
                     Vector3 across = Vector3.right * radius * 1.35f;
-                    CreateLocalMarking(prefix + " cross " + label,
+                    CreateColoredLocalMarking(prefix + " cross " + label,
                         center - across, center + across,
-                        Mathf.Max(0.12f, 0.18f * metresToUnityUnits));
+                        Mathf.Max(0.12f, 0.18f * metresToUnityUnits), color);
                 }
             }
         }
