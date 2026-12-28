@@ -24,7 +24,7 @@
 - [x] Added `AirportLayoutDatabase`, a Resources-loadable offline airport index with case-insensitive ICAO lookup. The Editor importer now rebuilds this central database from every successfully imported airport layout.
 - [x] Added automatic geographic-origin calculation for airport coordinate projection.
 - [x] Transferred 24 of the 40 inventoried GLB models into `Assets/Models/`. Source and destination Git blob hashes were checked for every transferred model.
-- [x] Preserved 115 of the 121 source PNG/JPG image files in the Unity destination; all 115 have matching source Git blob hashes. Most are under `Assets/Art/`, with a few source-reference/data images kept in their corresponding folders., including menu backgrounds, aircraft textures/previews and the complete 20-image A320 cockpit texture set plus additional A380/A388 and fighter-aircraft textures, menu backgrounds and aircraft previews. Source/destination hashes were checked for each transferred image.
+- [x] Preserved 119 of the 121 curated source PNG/JPG image files in the Unity destination; all 119 have matching source Git blob hashes. Most are under `Assets/Art/`, with a few source-reference/data images kept in their corresponding folders, including the original app icon and Android adaptive icon layers, menu backgrounds, aircraft textures/previews and the complete 20-image A320 cockpit texture set plus additional A380/A388 and fighter-aircraft textures, menu backgrounds and aircraft previews. Source/destination hashes were checked for each transferred image.
 - [x] Transferred all 13 original WAV radio/cockpit voice cues into `Assets/Audio/Original/`; all source/destination hashes match.
 - [x] Preserved `loading.ogv` in the original-source archive and verified its source/destination hash.
 - [x] Added `RadioCueLibrary`, `RadioAudioController` and the Editor command `Tools → Pilot Simulator → Build Radio Cue Library` to assemble the 13 imported WAV files into a Unity ScriptableObject library.
@@ -33,7 +33,7 @@
 ## Remaining work
 
 - [ ] Transfer the remaining 16 of 40 GLB models. The latest F-16 transfer attempt again failed at the GitHub HTTP/2 body-read layer before a commit; it was not committed. Continue with smaller/reliable transfer batches or a Git LFS/browser upload route.
-- [ ] Transfer the remaining 6 source PNG/JPG image files (five unique binary assets; the two A330 preview entries are identical) and non-WAV audio/video resources.
+- [ ] Transfer the remaining 2 source PNG/JPG image entries (including the identical duplicate A330 preview entries) and non-WAV audio/video resources.
 - [ ] Recreate selected Godot shader effects as Unity ShaderLab shaders or Shader Graph assets. The archived Godot shader source files do not compile directly in Unity.
 - [ ] Run the airport importer in Unity Editor and verify all 82 layout files; Unity Editor has not been run in this environment.
 - [ ] Assign generated airport assets to a test scene and visually validate runway/taxiway alignment, scale and origin.
