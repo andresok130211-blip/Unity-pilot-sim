@@ -22,18 +22,18 @@ polygon outlines. Longitude/latitude are projected to local metres around the
 generated airport origin. This renderer does not create colliders and does not
 change aircraft movement, flight physics, contact rules, damage or destruction.
 
-## Importing the offline datasets
+## Importing and validating the offline datasets
 
 The editor utility is in `Assets/Editor/AirportLayoutSourceImporter.cs`.
 
-1. Open the Unity project with the preserved `OriginalGodotReference` folder
+1. First run **Tools → Pilot Simulator → Validate Offline Airport Sources**. This read-only check parses all source layout files, reports valid/failed files and geometry counts, and does not create or modify assets.
+2. If validation succeeds, run **Tools → Pilot Simulator → Import Offline Airport Layouts**. This generates the ScriptableObject assets and the offline airport database.
+3. Open the Unity project with the preserved `OriginalGodotReference` folder
    still located at the repository root.
-2. In the Unity Editor, choose
-   **Tools → Pilot Simulator → Import Offline Airport Layouts**.
-3. Generated ScriptableObject assets are written to
+4. Generated ScriptableObject assets are written to
    `Assets/Resources/Airports/Generated/`. The Console reports totals and any
    airport files that could not be imported.
-4. Assign a generated asset to an `AirportGeometryRenderer` in a test scene
+5. Assign a generated asset to an `AirportGeometryRenderer` in a test scene
    and inspect the result before integrating it into a playable airport.
 
 The source parser accepts only literal dictionaries, arrays, strings, numbers,
