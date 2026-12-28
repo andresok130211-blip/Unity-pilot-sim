@@ -16,6 +16,7 @@ namespace PilotSimulator.Airports.Editor {
         private const string SourceFolder = "OriginalGodotReference/godot/airport_osm_layouts";
         private const string RunwaySource = "OriginalGodotReference/godot/airport_layout_data.gd";
         private const string OutputFolder = "Assets/Resources/Airports/Generated";
+        private const string DatabaseAssetPath = "Assets/Resources/Airports/AirportLayoutDatabase.asset";
 
         [MenuItem(MenuPath)]
         public static void ImportAll() {
@@ -51,6 +52,7 @@ namespace PilotSimulator.Airports.Editor {
             int totalTaxiways = 0;
             int totalTaxilanes = 0;
             int totalRunways = 0;
+            List<AirportLayoutDefinition> importedAssets = new List<AirportLayoutDefinition>();
 
             for (int i = 0; i < files.Length; i++) {
                 string file = files[i];
@@ -90,6 +92,7 @@ namespace PilotSimulator.Airports.Editor {
                     string assetPath = OutputFolder + "/" + code + ".asset";
                     AssetDatabase.DeleteAsset(assetPath);
                     AssetDatabase.CreateAsset(asset, assetPath);
+                    importedAssets.Add(asset);
 
                     imported++;
                     totalTaxiways += asset.taxiways.Count;
@@ -100,6 +103,15 @@ namespace PilotSimulator.Airports.Editor {
                     Debug.LogError("Airport import failed for " + code + ": " + ex.Message);
                 }
             }
+
+            Directory.CreateDirectory(Path.Combine(projectRoot, "Assets/Resources/Airports"));
+            AirportLayoutDatabase database = AssetDatabase.LoadAssetAtPath<AirportLayoutDatabase>(DatabaseAssetPath);
+            if (database == null) {
+                database = ScriptableObject.CreateInstance<AirportLayoutDatabase>();
+                AssetDatabase.CreateAsset(database, DatabaseAssetPath);
+            }
+            database.ReplaceAll(importedAssets);
+            EditorUtility.SetDirty(database);
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
