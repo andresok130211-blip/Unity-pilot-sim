@@ -25,6 +25,9 @@ namespace PilotSimulator.Environment {
         [Header("Scene references")]
         [SerializeField] private Light sun;
         [SerializeField] private Material optionalSkybox;
+        [SerializeField] private GameObject cloudLayer;
+        [SerializeField] private ParticleSystem rainParticles;
+        [SerializeField] private ParticleSystem snowParticles;
 
         [Header("Time")]
         [SerializeField, Range(0f, 24f)] private float timeOfDay = 12f;
@@ -39,6 +42,7 @@ namespace PilotSimulator.Environment {
 
         public float TimeOfDay => timeOfDay;
         public WeatherPreset CurrentWeather { get; private set; }
+        private float weatherSunIntensity = 1f;
 
         private void Start() {
             ApplyWeather(startingWeather);
@@ -69,10 +73,10 @@ namespace PilotSimulator.Environment {
             RenderSettings.fogColor = v.fogColor;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
             RenderSettings.ambientLight = v.ambientColor * v.ambientMultiplier;
-            if (sun != null) {
-                sun.intensity = v.sunIntensity;
-                sun.color = Color.Lerp(new Color(0.72f, 0.78f, 0.9f), Color.white, v.sunIntensity);
-            }
+            weatherSunIntensity = v.sunIntensity;
+            if (cloudLayer != null) cloudLayer.SetActive(v.cloudiness > 0.05f);
+            SetParticleEmission(rainParticles, preset == WeatherPreset.Rain || preset == WeatherPreset.Storm, preset == WeatherPreset.Storm ? 900f : 350f);
+            SetParticleEmission(snowParticles, preset == WeatherPreset.Snow, 220f);
             DynamicGI.UpdateEnvironment();
         }
 
@@ -88,6 +92,14 @@ namespace PilotSimulator.Environment {
             if (optionalSkybox != null) {
                 RenderSettings.skybox = optionalSkybox;
             }
+        }
+
+        private static void SetParticleEmission(ParticleSystem system, bool enabled, float rate) {
+            if (system == null) return;
+            ParticleSystem.EmissionModule emission = system.emission;
+            emission.rateOverTime = enabled ? rate : 0f;
+            if (enabled) { if (!system.isPlaying) system.Play(); }
+            else if (system.isPlaying) system.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         }
 
         private static WeatherVisuals GetVisuals(WeatherPreset preset) {
