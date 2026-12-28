@@ -27,3 +27,14 @@ The source tree has been inspected, but the complete file transfer has **not** y
 - Preserve the existing flight-simulator feature set as the migration target.
 - Do not silently omit assets or claim an incomplete transfer is complete.
 - Do not run or publish APK builds until explicitly authorized.
+
+## Unity Editor utilities
+
+After opening the project in a compatible Unity Editor and allowing GLB imports to finish:
+
+- Use **Tools → Pilot Simulator → Build Aircraft Catalog** to generate aircraft metadata assets from GLB models Unity exposes as GameObjects.
+- The catalog builder assigns exterior and cockpit models independently. It deliberately leaves aircraft dimensions and performance values unset until those values are verified.
+- Use **Tools → Pilot Simulator → Validate Offline Airport Sources** to check preserved airport-layout inputs before importing them.
+- Use **Tools → Pilot Simulator → Build Radio Cue Library** to assemble the preserved WAV cues into a Unity audio catalog.
+
+These are Editor utilities and have not yet been executed or validated in Unity Editor in this workspace. Their presence does not mean the game is already playable.
