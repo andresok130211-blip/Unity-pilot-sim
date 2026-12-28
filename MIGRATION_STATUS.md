@@ -20,7 +20,7 @@
 - [x] Added `Assets/Editor/AirportLayoutSourceImporter.cs`. It reads literal airport data from the preserved source files and creates Unity ScriptableObject assets. It does not execute GDScript.
 - [x] Added automatic geographic-origin calculation for airport coordinate projection.
 - [x] Transferred 24 of the 40 inventoried GLB models into `Assets/Models/`. Source and destination Git blob hashes were checked for every transferred model.
-- [x] Transferred 56 original image assets into `Assets/Art/`, including menu backgrounds, aircraft textures/previews and the complete 20-image A320 cockpit texture set plus additional A380/A388, fighter-aircraft, menu and aircraft-preview textures. Source/destination hashes were checked for each transferred image.
+- [x] Transferred 66 original image assets into `Assets/Art/`, including menu backgrounds, aircraft textures/previews and the complete 20-image A320 cockpit texture set plus additional A380/A388 and fighter-aircraft textures, menu backgrounds and aircraft previews. Source/destination hashes were checked for each transferred image.
 - [x] Transferred all 13 original WAV radio/cockpit voice cues into `Assets/Audio/Original/`; all source/destination hashes match.
 - [x] Preserved `loading.ogv` in the original-source archive and verified its source/destination hash.
 - [x] Added `RadioCueLibrary`, `RadioAudioController` and the Editor command `Tools → Pilot Simulator → Build Radio Cue Library` to assemble the 13 imported WAV files into a Unity ScriptableObject library.
@@ -38,7 +38,7 @@
 
 ## Transfer limitations and safeguards
 
-This is a substantial migration workspace, **not yet a complete playable Unity port**. The 24 GLB models, 56 images, 13 WAV files, 273 Godot shaders and 8 JSON source datasets listed above have been transferred with their binary/text hashes checked. The original loading video is archived as source media; playback compatibility in Unity has not been tested. Attempts to transfer a 3.3 MB CRJ200 GLB and a 3.15 MB F-16 GLB were interrupted by HTTP/2 connection errors; neither file was committed to the destination.
+This is a substantial migration workspace, **not yet a complete playable Unity port**. The 24 GLB models, 66 images, 13 WAV files, 273 Godot shaders and 8 JSON source datasets listed above have been transferred with their binary/text hashes checked. The original loading video is archived as source media; playback compatibility in Unity has not been tested. Attempts to transfer a 3.3 MB CRJ200 GLB and a 3.15 MB F-16 GLB were interrupted by HTTP/2 connection errors; neither file was committed to the destination.
 
 The original Godot repository remains untouched. Signing keystores, credentials, secrets and signing/export configuration are not copied. Unity Editor import, C# compilation, scene validation and Android testing have not yet been performed.
 
