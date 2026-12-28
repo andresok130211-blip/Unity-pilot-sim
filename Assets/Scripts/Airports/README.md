@@ -94,3 +94,16 @@ Add this component separately from `AirportGeometryRenderer`, assign the same
 airport layout to both, and inspect the result in a test scene. It creates no
 colliders and does not modify aircraft physics, contact rules, damage or
 destruction. Unity Editor compilation and visual validation are still pending.
+
+
+## Terminal and hangar facade detail pass
+
+`AirportPolygonMeshRenderer` can optionally add lightweight facade-window
+meshes to extruded terminal and hangar polygons. Window spacing, dimensions,
+vertical spacing, inset, material and color are configurable. Window geometry
+is combined into one mesh per building footprint rather than creating a
+GameObject per pane, with a bounded column/row count for mobile workloads.
+Disable **Draw Facade Windows** for low-end devices or buildings where the
+source footprint is too small or irregular. This is a stylized visual layer,
+not a reconstruction of real building interiors or glass shaders. It remains
+visual-only and adds no colliders.
