@@ -71,3 +71,8 @@ The visual-only `AirportGeometryRenderer` now optionally draws threshold bars, a
 ## Taxiway pavement and centerline pass
 
 Taxiways and taxilanes now render as two visual layers: a broad dark pavement band using the source path width (with a conservative fallback when width is missing), plus a narrow colored centerline. Pavement and centerline colors/centerline width are Inspector-adjustable. Parking paths remain separate thin reference lines. These are lightweight LineRenderer visuals, not physically accurate pavement meshes or collision surfaces; confirm scale, overlap order and mobile performance in Unity Editor before scene use.
+
+
+## Apron stands and airport point markers
+
+Parking lead-in paths now receive a transverse stop bar at their final point. Imported gate points render as cyan ring/cross markers, holding points as amber ring/cross markers, and windsock points as small colored pole/sleeve line markers. These lightweight visual cues can be toggled as a group and their colors/size adjusted in the Inspector. The source data currently provides point coordinates and labels; labels are retained in generated object names rather than rendered as screen-facing text. These are reference visuals only and do not create parking guidance logic, navigation behavior, colliders or aircraft movement changes.
