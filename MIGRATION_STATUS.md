@@ -10,7 +10,7 @@
 ## Completed in the Unity destination
 
 - [x] Created a separate Unity repository with a package manifest, runtime bootstrap, aircraft metadata and flight-session scaffolding.
-- [x] Added `AircraftCatalog`, a ScriptableObject-based aircraft registry with case-insensitive ID lookup and duplicate-ID validation for hangar/selection UI.
+- [x] Added `AircraftCatalog`, a ScriptableObject-based aircraft registry with case-insensitive ID lookup and duplicate-ID validation for hangar/selection UI.\n- [x] Added `AircraftCatalogBuilder` at `Tools → Pilot Simulator → Build Aircraft Catalog`; it creates one definition per aircraft ID and keeps exterior and cockpit prefabs in separate fields. This Editor utility is committed but has not been run in Unity Editor.
 - [x] Preserved all 115 original GDScript source files as reference-only material. Unity does not execute these files.
 - [x] Preserved all 82 airport OSM layout datasets and the airport profile/layout/marking source data.
 - [x] Preserved all 273 original Godot shader and shader-include files. A complete source/destination Git-tree comparison confirmed that all 273 blob hashes match exactly. These remain Godot shader-language references, not Unity-native shaders.
@@ -31,7 +31,7 @@
 
 ## Remaining work
 
-- [ ] Transfer the remaining 16 of 40 GLB models. A further F-16 transfer attempt failed at the GitHub HTTP/2 body-read layer; it was not committed. The existing Su-57 transfer remains verified.
+- [ ] Transfer the remaining 16 of 40 GLB models. The latest F-16 transfer attempt again failed at the GitHub HTTP/2 body-read layer before a commit; it was not committed. Continue with smaller/reliable transfer batches or a Git LFS/browser upload route.
 - [ ] Transfer the remaining 6 source PNG/JPG image files (five unique binary assets; the two A330 preview entries are identical) and non-WAV audio/video resources.
 - [ ] Recreate selected Godot shader effects as Unity ShaderLab shaders or Shader Graph assets. The archived Godot shader source files do not compile directly in Unity.
 - [ ] Run the airport importer in Unity Editor and verify all 82 layout files; Unity Editor has not been run in this environment.
@@ -41,7 +41,7 @@
 
 ## Transfer limitations and safeguards
 
-This is a substantial migration workspace, **not yet a complete playable Unity port**. The 24 GLB models, 115 of 121 images, 13 WAV files, 273 Godot shaders and 8 JSON source datasets listed above have been transferred with their binary/text hashes checked. The original loading video is archived as source media; playback compatibility in Unity has not been tested. Attempts to transfer a 3.3 MB CRJ200 GLB and a 3.15 MB F-16 GLB were interrupted by HTTP/2 connection errors; neither file was committed to the destination. A 2.54 MB Su-57 GLB transferred successfully and its Git blob hash matches the source. The 3.65 MB New Year menu background also hit an HTTP/2 body-read failure and was not committed. Six source image entries remain (five unique binary files).
+This is a substantial migration workspace, **not yet a complete playable Unity port**. The 24 GLB models, 115 of 121 images, 13 WAV files, 273 Godot shaders and 8 JSON source datasets listed above have been transferred with their binary/text hashes checked. The original loading video is archived as source media; playback compatibility in Unity has not been tested. Attempts to transfer a 3.3 MB CRJ200 GLB and a 3.15 MB F-16 GLB were interrupted by HTTP/2 connection errors; neither file was committed to the destination. A 2.54 MB Su-57 GLB transferred successfully and its Git blob hash matches the source. The 3.65 MB New Year menu background also hit an HTTP/2 body-read failure and was not committed. A Unity Editor catalog-builder utility was added and corrected to assign cockpit models separately from exterior models, but requires Unity Editor execution. Six source image entries remain (five unique binary files).
 
 The original Godot repository remains untouched. Signing keystores, credentials, secrets and signing/export configuration are not copied. Unity Editor import, C# compilation, scene validation and Android testing have not yet been performed.
 
