@@ -77,6 +77,7 @@ namespace PilotSimulator.Environment {
             if (cloudLayer != null) cloudLayer.SetActive(v.cloudiness > 0.05f);
             SetParticleEmission(rainParticles, preset == WeatherPreset.Rain || preset == WeatherPreset.Storm, preset == WeatherPreset.Storm ? 900f : 350f);
             SetParticleEmission(snowParticles, preset == WeatherPreset.Snow, 220f);
+            ApplyTimeOfDay(timeOfDay);
             DynamicGI.UpdateEnvironment();
         }
 
