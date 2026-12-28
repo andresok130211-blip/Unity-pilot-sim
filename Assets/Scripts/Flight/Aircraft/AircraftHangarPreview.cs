@@ -16,7 +16,6 @@ namespace PilotSimulator.Flight.Aircraft {
         [SerializeField] private bool preserveExistingScale = true;
 
         private GameObject currentInstance;
-        private Vector3 initialScale = Vector3.one;
 
         public AircraftDefinition CurrentAircraft { get; private set; }
 
@@ -50,8 +49,7 @@ namespace PilotSimulator.Flight.Aircraft {
             currentInstance.name = definition.aircraftId + "_HangarPreview";
             currentInstance.transform.localPosition = modelLocalOffset;
             currentInstance.transform.localRotation = Quaternion.Euler(modelLocalEulerAngles);
-            if (preserveExistingScale) initialScale = currentInstance.transform.localScale;
-            else currentInstance.transform.localScale = Vector3.one;
+            if (!preserveExistingScale) currentInstance.transform.localScale = Vector3.one;
             return true;
         }
 
