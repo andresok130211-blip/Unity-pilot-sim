@@ -66,3 +66,8 @@ airport data migration.
 ## Initial runway surface markings
 
 The visual-only `AirportGeometryRenderer` now optionally draws threshold bars, a dashed runway centerline and paired aiming-point bars from each runway's two imported threshold coordinates. Markings are generated as child LineRenderers and can be adjusted or disabled in the Inspector. They are a first-pass generic visual treatment, not a certified marking-layout renderer: runway-specific threshold numbers, touchdown-zone bars, displaced-threshold arrows and precise airport-specific marking patterns are not yet generated. No colliders or flight/ground physics are added or changed.
+
+
+## Taxiway pavement and centerline pass
+
+Taxiways and taxilanes now render as two visual layers: a broad dark pavement band using the source path width (with a conservative fallback when width is missing), plus a narrow colored centerline. Pavement and centerline colors/centerline width are Inspector-adjustable. Parking paths remain separate thin reference lines. These are lightweight LineRenderer visuals, not physically accurate pavement meshes or collision surfaces; confirm scale, overlap order and mobile performance in Unity Editor before scene use.
