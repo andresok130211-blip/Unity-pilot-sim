@@ -26,10 +26,14 @@ change aircraft movement, flight physics, contact rules, damage or destruction.
 
 The editor utility is in `Assets/Editor/AirportLayoutSourceImporter.cs`.
 
-1. First run **Tools → Pilot Simulator → Validate Offline Airport Sources**. This read-only check parses all source layout files, reports valid/failed files and geometry counts, and does not create or modify assets.
-2. If validation succeeds, run **Tools → Pilot Simulator → Import Offline Airport Layouts**. This generates the ScriptableObject assets and the offline airport database.
-3. Open the Unity project with the preserved `OriginalGodotReference` folder
+1. Open the Unity project with the preserved `OriginalGodotReference` folder
    still located at the repository root.
+2. Run **Tools → Pilot Simulator → Validate Offline Airport Sources**. This
+   read-only check parses all source layout files, reports valid/failed files
+   and geometry counts, and does not create or modify assets.
+3. If validation succeeds, run **Tools → Pilot Simulator → Import Offline
+   Airport Layouts**. This generates the ScriptableObject assets and the
+   offline airport database.
 4. Generated ScriptableObject assets are written to
    `Assets/Resources/Airports/Generated/`. The Console reports totals and any
    airport files that could not be imported.
