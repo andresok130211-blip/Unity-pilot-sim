@@ -18,6 +18,7 @@
 - [x] Added Unity-side airport data structures for taxiways, taxilanes, parking, aprons, terminals, hangars, named points and runway thresholds.
 - [x] Added a visual-only airport geometry renderer for runway bands, taxiway/taxilane/parking paths and airport outline geometry. It creates no colliders and does not modify aircraft physics, contact rules, damage or destruction.
 - [x] Added `Assets/Editor/AirportLayoutSourceImporter.cs`. It reads literal airport data from the preserved source files and creates Unity ScriptableObject assets. It does not execute GDScript.
+- [x] Added `AirportLayoutDatabase`, a Resources-loadable offline airport index with case-insensitive ICAO lookup. The Editor importer now rebuilds this central database from every successfully imported airport layout.
 - [x] Added automatic geographic-origin calculation for airport coordinate projection.
 - [x] Transferred 24 of the 40 inventoried GLB models into `Assets/Models/`. Source and destination Git blob hashes were checked for every transferred model.
 - [x] Transferred 79 original image assets into `Assets/Art/`, including menu backgrounds, aircraft textures/previews and the complete 20-image A320 cockpit texture set plus additional A380/A388 and fighter-aircraft textures, menu backgrounds and aircraft previews. Source/destination hashes were checked for each transferred image.
