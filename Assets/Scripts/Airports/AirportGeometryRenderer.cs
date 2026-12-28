@@ -20,6 +20,9 @@ namespace PilotSimulator.Airports {
         [SerializeField] private Material lineMaterial;
         [SerializeField] private Color runwaySurfaceColor = new Color(0.18f, 0.19f, 0.2f, 1f);
         [SerializeField] private Color taxiwayColor = new Color(0.92f, 0.78f, 0.24f, 1f);
+        [SerializeField] private Color taxiwayPavementColor = new Color(0.25f, 0.26f, 0.27f, 1f);
+        [SerializeField] private Color taxilanePavementColor = new Color(0.31f, 0.32f, 0.33f, 1f);
+        [SerializeField, Min(0.1f)] private float taxiwayCenterlineWidthMetres = 0.45f;
         [SerializeField] private Color taxilaneColor = new Color(0.9f, 0.9f, 0.9f, 1f);
         [SerializeField] private Color apronColor = new Color(0.75f, 0.75f, 0.75f, 1f);
         [SerializeField] private Color buildingColor = new Color(0.3f, 0.75f, 0.95f, 1f);
@@ -55,8 +58,8 @@ namespace PilotSimulator.Airports {
             }
 
             DrawRunways(layout.runways);
-            DrawPaths(layout.taxiways, "Taxiway", taxiwayColor);
-            DrawPaths(layout.taxilanes, "Taxilane", taxilaneColor);
+            DrawTaxiwayPaths(layout.taxiways, "Taxiway", taxiwayPavementColor, taxiwayColor);
+            DrawTaxiwayPaths(layout.taxilanes, "Taxilane", taxilanePavementColor, taxilaneColor);
             DrawPaths(layout.parking, "Parking", parkingColor);
             DrawPolygons(layout.aprons, "Apron outline", apronColor);
             DrawPolygons(layout.terminals, "Terminal outline", buildingColor);
@@ -139,6 +142,22 @@ namespace PilotSimulator.Airports {
             line.endColor = runwayMarkingColor;
             line.sharedMaterial = GetLineMaterial();
             line.numCapVertices = 1;
+        }
+
+        private void DrawTaxiwayPaths(List<AirportPath> paths, string prefix,
+                                      Color pavementColor, Color centerlineColor) {
+            if (paths == null) return;
+            for (int i = 0; i < paths.Count; i++) {
+                AirportPath path = paths[i];
+                if (path == null || path.points == null || path.points.Count < 2) continue;
+
+                float width = path.widthMetres > 0f ? path.widthMetres : 12f;
+                // Broad dark band represents pavement; the narrow colored line
+                // represents the taxiway centerline, not the full pavement.
+                CreateLine(prefix + " pavement " + i, path.points, false, width, pavementColor);
+                CreateLine(prefix + " centerline " + i, path.points, false,
+                    taxiwayCenterlineWidthMetres, centerlineColor);
+            }
         }
 
         private void DrawPaths(List<AirportPath> paths, string prefix, Color color) {
