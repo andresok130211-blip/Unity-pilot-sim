@@ -77,3 +77,12 @@ Both systems are visual-only. Aircraft physics, runway contact, collisions, dama
 - [ ] Validate scale, overlapping path order and mobile performance in Unity Editor. These are LineRenderer visuals, not pavement meshes or colliders.
 
 No aircraft movement, physics, runway contact, damage or destruction logic was changed. No Unity build or APK was started.
+
+
+## Apron stand and airport point visuals
+
+- [x] Added stop bars at the end of imported parking lead-in paths.
+- [x] Added optional visual markers for gate points, holding points and windsock locations, with Inspector controls for visibility, colors and marker radius.
+- [ ] Validate placement and scale against imported airports in Unity Editor. Point labels are used in generated object names, not yet displayed as world-space text.
+
+These additions are visual-only and do not add parking guidance logic, colliders or modify aircraft movement/physics, damage or destruction. No build or APK was started.
