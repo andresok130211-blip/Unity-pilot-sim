@@ -24,6 +24,12 @@ namespace PilotSimulator.Airports {
         [SerializeField] private Color apronColor = new Color(0.75f, 0.75f, 0.75f, 1f);
         [SerializeField] private Color buildingColor = new Color(0.3f, 0.75f, 0.95f, 1f);
         [SerializeField] private Color parkingColor = new Color(0.95f, 0.95f, 0.95f, 1f);
+        [Header("Runway markings (visual only)")]
+        [SerializeField] private bool drawRunwayMarkings = true;
+        [SerializeField] private Color runwayMarkingColor = Color.white;
+        [SerializeField, Min(0.1f)] private float markingWidthMetres = 0.9f;
+        [SerializeField, Min(1f)] private float centerlineDashLengthMetres = 18f;
+        [SerializeField, Min(0.5f)] private float centerlineGapMetres = 12f;
 
         private readonly List<GameObject> generated = new List<GameObject>();
         private Material runtimeMaterial;
@@ -67,7 +73,72 @@ namespace PilotSimulator.Airports {
                 };
                 string label = string.IsNullOrEmpty(runway.designation) ? i.ToString() : runway.designation;
                 CreateLine("Runway " + label, thresholds, false, runway.widthMetres, runwaySurfaceColor);
+                if (drawRunwayMarkings) DrawRunwayMarkings(runway, label);
             }
+        }
+
+
+        private void DrawRunwayMarkings(AirportRunway runway, string label) {
+            Vector3 start = Project(runway.threshold1);
+            Vector3 end = Project(runway.threshold2);
+            Vector3 direction = end - start;
+            direction.y = 0f;
+            float length = direction.magnitude;
+            if (length < 20f) return;
+            direction.Normalize();
+            Vector3 side = new Vector3(-direction.z, 0f, direction.x);
+            float halfWidth = runway.widthMetres * metresToUnityUnits * 0.5f;
+            float markWidth = markingWidthMetres * metresToUnityUnits;
+            float inset = Mathf.Min(8f * metresToUnityUnits, length * 0.08f);
+
+            CreateLocalMarking("Runway " + label + " threshold A",
+                start + direction * inset - side * halfWidth * 0.82f,
+                start + direction * inset + side * halfWidth * 0.82f, markWidth);
+            CreateLocalMarking("Runway " + label + " threshold B",
+                end - direction * inset - side * halfWidth * 0.82f,
+                end - direction * inset + side * halfWidth * 0.82f, markWidth);
+
+            float dash = centerlineDashLengthMetres * metresToUnityUnits;
+            float gap = centerlineGapMetres * metresToUnityUnits;
+            float cursor = inset * 2f;
+            int index = 0;
+            while (cursor < length - inset * 2f && index < 500) {
+                float segment = Mathf.Min(dash, length - inset * 2f - cursor);
+                CreateLocalMarking("Runway " + label + " centerline " + index,
+                    start + direction * cursor, start + direction * (cursor + segment),
+                    markWidth * 0.65f);
+                cursor += dash + gap;
+                index++;
+            }
+
+            float aimDistance = Mathf.Min(300f, length * 0.22f) * metresToUnityUnits;
+            float barLength = Mathf.Min(45f, runway.widthMetres * 0.22f) * metresToUnityUnits;
+            float lateral = Mathf.Min(runway.widthMetres * 0.22f, 12f) * metresToUnityUnits;
+            for (int sign = -1; sign <= 1; sign += 2) {
+                Vector3 near = start + direction * aimDistance + side * lateral * sign;
+                CreateLocalMarking("Runway " + label + " aiming near " + sign,
+                    near - side * barLength * 0.5f, near + side * barLength * 0.5f, markWidth * 1.4f);
+                Vector3 far = end - direction * aimDistance + side * lateral * sign;
+                CreateLocalMarking("Runway " + label + " aiming far " + sign,
+                    far - side * barLength * 0.5f, far + side * barLength * 0.5f, markWidth * 1.4f);
+            }
+        }
+
+        private void CreateLocalMarking(string objectName, Vector3 start, Vector3 end, float width) {
+            GameObject child = new GameObject(objectName);
+            child.transform.SetParent(transform, false);
+            generated.Add(child);
+            LineRenderer line = child.AddComponent<LineRenderer>();
+            line.useWorldSpace = false;
+            line.positionCount = 2;
+            line.SetPosition(0, start);
+            line.SetPosition(1, end);
+            line.startWidth = Mathf.Max(0.05f, width);
+            line.endWidth = line.startWidth;
+            line.startColor = runwayMarkingColor;
+            line.endColor = runwayMarkingColor;
+            line.sharedMaterial = GetLineMaterial();
+            line.numCapVertices = 1;
         }
 
         private void DrawPaths(List<AirportPath> paths, string prefix, Color color) {
