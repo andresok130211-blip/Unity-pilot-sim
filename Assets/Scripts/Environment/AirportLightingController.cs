@@ -29,6 +29,8 @@ namespace PilotSimulator.Environment {
         [SerializeField, Min(0f)] private float apronIntensity = 1.5f;
 
         private WeatherLightingController weather;
+        private bool hasApplied;
+        private bool lastNightState;
 
         private void Awake() {
             weather = FindObjectOfType<WeatherLightingController>();
@@ -57,6 +59,9 @@ namespace PilotSimulator.Environment {
             float hour = followEnvironmentTime && weather != null
                 ? weather.TimeOfDay : manualTimeOfDay;
             bool isNight = forceLightsOn || IsNight(hour);
+            if (hasApplied && isNight == lastNightState) return;
+            hasApplied = true;
+            lastNightState = isNight;
             SetGroup(runwayEdgeLights, isNight, runwayIntensity);
             SetGroup(runwayCenterlineLights, isNight, runwayIntensity);
             SetGroup(taxiwayLights, isNight, taxiwayIntensity);
