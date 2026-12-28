@@ -76,3 +76,21 @@ Taxiways and taxilanes now render as two visual layers: a broad dark pavement ba
 ## Apron stands and airport point markers
 
 Parking lead-in paths now receive a transverse stop bar at their final point. Imported gate points render as cyan ring/cross markers, holding points as amber ring/cross markers, and windsock points as small colored pole/sleeve line markers. These lightweight visual cues can be toggled as a group and their colors/size adjusted in the Inspector. The source data currently provides point coordinates and labels; labels are retained in generated object names rather than rendered as screen-facing text. These are reference visuals only and do not create parking guidance logic, navigation behavior, colliders or aircraft movement changes.
+
+
+## Filled apron and simple building meshes
+
+Added `AirportPolygonMeshRenderer.cs` as a separate visual-only component. It
+triangulates simple imported polygon outlines and creates filled apron surfaces
+plus low-detail extruded terminal/hangar blocks using each polygon's height
+(with an Inspector fallback height when source height is missing). Materials,
+projection origin, scale and apron surface offset are configurable.
+
+The triangulator intentionally supports simple polygons only: outlines with
+holes, self-intersections, severe duplicate points or other invalid geometry
+are skipped with a Console warning rather than guessed. Meshes are generated
+at runtime when the component starts or its context-menu rebuild is invoked.
+Add this component separately from `AirportGeometryRenderer`, assign the same
+airport layout to both, and inspect the result in a test scene. It creates no
+colliders and does not modify aircraft physics, contact rules, damage or
+destruction. Unity Editor compilation and visual validation are still pending.
