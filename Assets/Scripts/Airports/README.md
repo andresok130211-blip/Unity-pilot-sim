@@ -61,3 +61,8 @@ retained as visual source data from the OurAirports public-domain export.
 
 No colliders, aircraft physics, damage or destruction logic are touched by this
 airport data migration.
+
+
+## Initial runway surface markings
+
+The visual-only `AirportGeometryRenderer` now optionally draws threshold bars, a dashed runway centerline and paired aiming-point bars from each runway's two imported threshold coordinates. Markings are generated as child LineRenderers and can be adjusted or disabled in the Inspector. They are a first-pass generic visual treatment, not a certified marking-layout renderer: runway-specific threshold numbers, touchdown-zone bars, displaced-threshold arrows and precise airport-specific marking patterns are not yet generated. No colliders or flight/ground physics are added or changed.
