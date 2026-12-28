@@ -47,3 +47,14 @@ This is a substantial migration workspace, **not yet a complete playable Unity p
 The original Godot repository remains untouched. Signing keystores, credentials, secrets and signing/export configuration are not copied. Unity Editor import, C# compilation, scene validation and Android testing have not yet been performed.
 
 Do not start an APK build or release without the user's explicit `заливай` approval.
+
+
+## Environment migration update
+
+- [x] Added `WeatherLightingController.cs` with time-of-day sun rotation/intensity, ambient light and fog presets (clear, few clouds, overcast, fog, rain, snow, storm).
+- [x] Added optional scene hooks for cloud-layer activation and rain/snow ParticleSystems.
+- [x] Documented scene setup in `Assets/Scripts/Environment/README.md`.
+- [ ] Assign actual scene references, cloud visuals and particle systems in Unity Editor; run visual and Android performance checks. The controller is source code and is not yet wired into a playable scene.
+- [ ] Convert the original Godot weather/lighting shaders and verify visual parity.
+
+The weather controller is visual-only and does not change aircraft physics, runway contact, collisions, damage or destruction. No Unity build or APK was started.
