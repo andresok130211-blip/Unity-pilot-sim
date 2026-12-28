@@ -86,3 +86,13 @@ No aircraft movement, physics, runway contact, damage or destruction logic was c
 - [ ] Validate placement and scale against imported airports in Unity Editor. Point labels are used in generated object names, not yet displayed as world-space text.
 
 These additions are visual-only and do not add parking guidance logic, colliders or modify aircraft movement/physics, damage or destruction. No build or APK was started.
+
+
+## Filled airport surface and building geometry
+
+- [x] Added `AirportPolygonMeshRenderer.cs`: simple apron polygons are triangulated into filled surfaces; terminal and hangar polygons become low-detail extruded meshes using source height or an Inspector fallback.
+- [x] Added configurable materials/colors, coordinate origin and scale; invalid or unsupported polygons are skipped with a warning.
+- [ ] Attach the new component to a test airport scene, assign the same imported layout used by `AirportGeometryRenderer`, and validate triangulation, winding, height, overlap and mobile performance in Unity Editor.
+- [ ] Extend geometry handling only after checking real source polygons; holes and self-intersecting outlines are not supported by this first pass.
+
+The new component is visual-only and creates no colliders. Aircraft physics, runway contact, collisions, damage and destruction were not changed. No Unity build or APK was started.
