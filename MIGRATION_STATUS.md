@@ -68,3 +68,12 @@ The weather controller is visual-only and does not change aircraft physics, runw
 - [ ] Assign actual airport light objects and environment references in Unity Editor; verify night/day transitions and mobile performance. No scene lights are generated automatically yet.
 
 Both systems are visual-only. Aircraft physics, runway contact, collisions, damage and destruction remain untouched. No build or APK was started.
+
+
+## Taxiway visual renderer update
+
+- [x] Taxiways and taxilanes now render a broad dark pavement band using source path widths (with a fallback width) plus a separate narrow colored centerline.
+- [x] Exposed pavement colors and centerline width as Inspector settings; parking paths remain separate visual lines.
+- [ ] Validate scale, overlapping path order and mobile performance in Unity Editor. These are LineRenderer visuals, not pavement meshes or colliders.
+
+No aircraft movement, physics, runway contact, damage or destruction logic was changed. No Unity build or APK was started.
