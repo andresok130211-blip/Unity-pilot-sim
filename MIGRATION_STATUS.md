@@ -58,3 +58,13 @@ Do not start an APK build or release without the user's explicit `заливай
 - [ ] Convert the original Godot weather/lighting shaders and verify visual parity.
 
 The weather controller is visual-only and does not change aircraft physics, runway contact, collisions, damage or destruction. No Unity build or APK was started.
+
+
+## Airport lighting update
+
+- [x] Added `AirportLightingController.cs` with separate assigned Light groups for runway edge, runway centerline, taxiway, approach and apron lighting. It follows the weather/time controller when available, supports a manual time and force-on mode, and updates only when the night/day state changes.
+- [x] Corrected `WeatherLightingController` so the selected weather preset's sun-intensity multiplier is actually applied together with the daylight curve, using the Sun's captured starting intensity as its baseline.
+- [x] Documented scene setup for both visual controllers.
+- [ ] Assign actual airport light objects and environment references in Unity Editor; verify night/day transitions and mobile performance. No scene lights are generated automatically yet.
+
+Both systems are visual-only. Aircraft physics, runway contact, collisions, damage and destruction remain untouched. No build or APK was started.
