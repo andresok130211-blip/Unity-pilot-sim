@@ -11,7 +11,8 @@
 
 - [x] Created a separate Unity repository with a package manifest, runtime bootstrap, aircraft metadata and flight-session scaffolding.
 - [x] Added `AircraftCatalog`, a ScriptableObject-based aircraft registry with case-insensitive ID lookup and duplicate-ID validation for hangar/selection UI.
-- [x] Added `AircraftHangarPreview`, a Unity-native visual aircraft selector/preview with slow automatic rotation, ID-based lookup and no flight-physics behavior.\n- [x] Added `AircraftCatalogBuilder` at `Tools → Pilot Simulator → Build Aircraft Catalog`; it creates one definition per aircraft ID and keeps exterior and cockpit prefabs in separate fields. This Editor utility is committed but has not been run in Unity Editor.
+- [x] Added `AircraftHangarPreview`, a Unity-native visual aircraft selector/preview with slow automatic rotation, ID-based lookup and no flight-physics behavior.
+- [x] Added `AircraftCatalogBuilder` at `Tools → Pilot Simulator → Build Aircraft Catalog`; it creates one definition per aircraft ID and keeps exterior and cockpit prefabs in separate fields. This Editor utility is committed but has not been run in Unity Editor.
 - [x] Preserved all 115 original GDScript source files as reference-only material. Unity does not execute these files.
 - [x] Preserved all 82 airport OSM layout datasets and the airport profile/layout/marking source data.
 - [x] Preserved all 273 original Godot shader and shader-include files. A complete source/destination Git-tree comparison confirmed that all 273 blob hashes match exactly. These remain Godot shader-language references, not Unity-native shaders.
