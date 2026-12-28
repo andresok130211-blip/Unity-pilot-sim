@@ -21,10 +21,20 @@ namespace PilotSimulator.Airports {
         [SerializeField] private Material buildingMaterial;
         [SerializeField] private Color apronColor = new Color(0.34f, 0.35f, 0.36f, 1f);
         [SerializeField] private Color buildingColor = new Color(0.62f, 0.65f, 0.68f, 1f);
+        [Header("Building facade details (visual only)")]
+        [SerializeField] private bool drawFacadeWindows = true;
+        [SerializeField] private Material windowMaterial;
+        [SerializeField] private Color windowColor = new Color(0.16f, 0.34f, 0.46f, 1f);
+        [SerializeField, Min(2f)] private float windowSpacingMetres = 9f;
+        [SerializeField, Min(0.2f)] private float windowWidthMetres = 2.2f;
+        [SerializeField, Min(0.2f)] private float windowHeightMetres = 1.5f;
+        [SerializeField, Min(0.1f)] private float windowVerticalSpacingMetres = 3f;
+        [SerializeField, Min(0f)] private float facadeInsetMetres = 0.035f;
 
         private readonly List<GameObject> generated = new List<GameObject>();
         private Material runtimeApronMaterial;
         private Material runtimeBuildingMaterial;
+        private Material runtimeWindowMaterial;
         private const double EarthRadiusMetres = 6378137.0;
         private const double DegreesToRadians = System.Math.PI / 180.0;
 
@@ -34,6 +44,7 @@ namespace PilotSimulator.Airports {
             ClearGenerated();
             DestroyRuntimeMaterial(runtimeApronMaterial);
             DestroyRuntimeMaterial(runtimeBuildingMaterial);
+            DestroyRuntimeMaterial(runtimeWindowMaterial);
         }
 
         [ContextMenu("Rebuild Airport Polygon Meshes")]
@@ -78,6 +89,7 @@ namespace PilotSimulator.Airports {
                 filter.sharedMesh = mesh;
                 MeshRenderer renderer = child.AddComponent<MeshRenderer>();
                 renderer.sharedMaterial = extrude ? GetBuildingMaterial() : GetApronMaterial();
+                if (extrude && drawFacadeWindows) BuildFacadeWindows(points, height, child.transform, prefix, i);
             }
         }
 
@@ -133,6 +145,82 @@ namespace PilotSimulator.Airports {
             mesh.RecalculateNormals();
             mesh.RecalculateBounds();
             return mesh;
+        }
+
+
+        private void BuildFacadeWindows(List<Vector3> points, float buildingHeight,
+                                        Transform parent, string prefix, int polygonIndex) {
+            if (buildingHeight < windowHeightMetres * metresToUnityUnits + 0.5f) return;
+            List<Vector3> vertices = new List<Vector3>();
+            List<int> triangles = new List<int>();
+            float spacing = Mathf.Max(2f, windowSpacingMetres) * metresToUnityUnits;
+            float paneWidth = Mathf.Min(windowWidthMetres * metresToUnityUnits, spacing * 0.65f);
+            float paneHeight = windowHeightMetres * metresToUnityUnits;
+            float verticalStep = Mathf.Max(windowVerticalSpacingMetres * metresToUnityUnits,
+                                           paneHeight + 0.3f * metresToUnityUnits);
+            float inset = Mathf.Max(0.005f, facadeInsetMetres * metresToUnityUnits);
+            float signedArea = 0f;
+            for (int i = 0; i < points.Count; i++) {
+                Vector3 a = points[i], b = points[(i + 1) % points.Count];
+                signedArea += a.x * b.z - b.x * a.z;
+            }
+            bool positiveWinding = signedArea > 0f;
+            int rows = Mathf.Clamp(Mathf.FloorToInt((buildingHeight - 1.2f * metresToUnityUnits) /
+                                                    verticalStep), 1, 8);
+            for (int edge = 0; edge < points.Count; edge++) {
+                Vector3 a = points[edge], b = points[(edge + 1) % points.Count];
+                Vector3 direction = b - a;
+                direction.y = 0f;
+                float edgeLength = direction.magnitude;
+                if (edgeLength < paneWidth * 1.5f) continue;
+                direction.Normalize();
+                Vector3 outward = positiveWinding
+                    ? new Vector3(direction.z, 0f, -direction.x)
+                    : new Vector3(-direction.z, 0f, direction.x);
+                int columns = Mathf.Clamp(Mathf.FloorToInt(edgeLength / spacing), 1, 80);
+                float usedWidth = (columns - 1) * spacing;
+                float startOffset = (edgeLength - usedWidth) * 0.5f;
+                for (int row = 0; row < rows; row++) {
+                    float y = (1f + row * (verticalStep / metresToUnityUnits)) * metresToUnityUnits;
+                    if (y + paneHeight > buildingHeight - 0.25f * metresToUnityUnits) break;
+                    for (int column = 0; column < columns; column++) {
+                        Vector3 center = a + direction * (startOffset + column * spacing);
+                        center += Vector3.up * y + outward * inset;
+                        int baseIndex = vertices.Count;
+                        Vector3 left = direction * (paneWidth * 0.5f);
+                        Vector3 up = Vector3.up * paneHeight;
+                        vertices.Add(center - left);
+                        vertices.Add(center + left);
+                        vertices.Add(center - left + up);
+                        vertices.Add(center + left + up);
+                        triangles.Add(baseIndex); triangles.Add(baseIndex + 2); triangles.Add(baseIndex + 1);
+                        triangles.Add(baseIndex + 1); triangles.Add(baseIndex + 2); triangles.Add(baseIndex + 3);
+                        triangles.Add(baseIndex + 1); triangles.Add(baseIndex + 2); triangles.Add(baseIndex);
+                        triangles.Add(baseIndex + 3); triangles.Add(baseIndex + 2); triangles.Add(baseIndex + 1);
+                    }
+                }
+            }
+            if (vertices.Count == 0) return;
+            Mesh mesh = new Mesh();
+            mesh.name = prefix + " facade windows " + polygonIndex;
+            mesh.SetVertices(vertices);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+            GameObject detail = new GameObject(prefix + " facade windows " + polygonIndex);
+            detail.transform.SetParent(parent, false);
+            generated.Add(detail);
+            MeshFilter filter = detail.AddComponent<MeshFilter>();
+            filter.sharedMesh = mesh;
+            MeshRenderer renderer = detail.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = GetWindowMaterial();
+        }
+
+        private Material GetWindowMaterial() {
+            if (windowMaterial != null) return windowMaterial;
+            if (runtimeWindowMaterial == null)
+                runtimeWindowMaterial = CreateRuntimeMaterial("Airport Facade Glass", windowColor);
+            return runtimeWindowMaterial;
         }
 
         private static void RemoveDuplicateClosingPoint(List<Vector3> points) {
