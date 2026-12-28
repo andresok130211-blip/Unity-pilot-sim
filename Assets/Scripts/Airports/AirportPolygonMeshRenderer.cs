@@ -88,8 +88,15 @@ namespace PilotSimulator.Airports {
             List<Vector3> vertices = new List<Vector3>();
             List<int> indices = new List<int>();
 
-            // Top surface; duplicate reverse winding so it remains visible with
-            // materials whose shader uses back-face culling.
+            // Determine polygon winding so top faces point upward and
+            // extruded side faces point outward. Keep one face per surface:
+            // duplicating opposite triangles on shared vertices cancels normals.
+            float signedArea = 0f;
+            for (int i = 0; i < points.Count; i++) {
+                Vector3 a = points[i], b = points[(i + 1) % points.Count];
+                signedArea += a.x * b.z - b.x * a.z;
+            }
+            bool reverse = signedArea > 0f;
             for (int i = 0; i < points.Count; i++) {
                 Vector3 v = points[i];
                 v.y += height;
@@ -97,8 +104,8 @@ namespace PilotSimulator.Airports {
             }
             for (int i = 0; i < topTriangles.Count; i += 3) {
                 int a = topTriangles[i], b = topTriangles[i + 1], c = topTriangles[i + 2];
-                indices.Add(a); indices.Add(b); indices.Add(c);
-                indices.Add(c); indices.Add(b); indices.Add(a);
+                if (reverse) { indices.Add(c); indices.Add(b); indices.Add(a); }
+                else { indices.Add(a); indices.Add(b); indices.Add(c); }
             }
 
             if (extrude) {
@@ -111,10 +118,13 @@ namespace PilotSimulator.Airports {
                     Vector3 topB = points[next]; topB.y += height;
                     vertices.Add(topA);
                     vertices.Add(topB);
-                    indices.Add(baseIndex); indices.Add(baseIndex + 2); indices.Add(baseIndex + 1);
-                    indices.Add(baseIndex + 1); indices.Add(baseIndex + 2); indices.Add(baseIndex + 3);
-                    indices.Add(baseIndex + 1); indices.Add(baseIndex + 2); indices.Add(baseIndex);
-                    indices.Add(baseIndex + 3); indices.Add(baseIndex + 2); indices.Add(baseIndex + 1);
+                    if (reverse) {
+                        indices.Add(baseIndex); indices.Add(baseIndex + 1); indices.Add(baseIndex + 2);
+                        indices.Add(baseIndex + 1); indices.Add(baseIndex + 3); indices.Add(baseIndex + 2);
+                    } else {
+                        indices.Add(baseIndex); indices.Add(baseIndex + 2); indices.Add(baseIndex + 1);
+                        indices.Add(baseIndex + 1); indices.Add(baseIndex + 2); indices.Add(baseIndex + 3);
+                    }
                 }
             }
 
